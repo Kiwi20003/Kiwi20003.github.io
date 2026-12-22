@@ -1,0 +1,166 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/* ---------- Tema Kiwi ---------- */
+
+/* Color de acento: verde kiwi en claro, lima en oscuro */
+body {
+  --link-color: #4d7c0f;
+  --toc-highlight: #4d7c0f;
+
+  /* Barra lateral oscura en los dos modos */
+  --sidebar-bg: #0b1020;
+  --sidebar-border-color: #0b1020;
+  --sidebar-muted-color: #94a3b8;
+  --sidebar-active-color: #d9f99d;
+  --sidebar-hover-bg: rgba(163, 230, 53, 0.1);
+  --sidebar-btn-bg: rgba(255, 255, 255, 0.07);
+  --sidebar-btn-color: #cbd5e1;
+  --avatar-border-color: #84cc16;
+  --site-title-color: #f8fafc;
+  --site-subtitle-color: #94a3b8;
+}
+
+html[data-mode='dark'] body {
+  --link-color: #a3e635;
+  --toc-highlight: #a3e635;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-mode]) body {
+    --link-color: #a3e635;
+    --toc-highlight: #a3e635;
+  }
+}
+
+#sidebar {
+  background-image: radial-gradient(circle at 20% 0%, rgba(132, 204, 22, 0.22), transparent 45%);
+
+  #avatar {
+    background: #fff;
+    box-shadow: 0 0 28px rgba(163, 230, 53, 0.35);
+  }
+
+  .nav-link.active,
+  .nav-item.active .nav-link {
+    background-color: rgba(163, 230, 53, 0.14);
+    box-shadow: inset 3px 0 0 #a3e635;
+  }
+}
+
+/* Inicio: rejilla de tarjetas a todo lo ancho */
+body:has(#post-list) {
+  #panel-wrapper,
+  #tail-wrapper {
+    display: none !important;
+  }
+
+  #main-wrapper main {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+#post-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 1.5rem;
+
+  .card-wrapper.card {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--card-border-color, rgba(128, 128, 128, 0.18));
+    border-radius: 1rem;
+    background: var(--card-bg);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+      border-color: #84cc16;
+      box-shadow: 0 14px 32px rgba(77, 124, 15, 0.22);
+    }
+
+    .post-preview {
+      flex-direction: column !important;
+      flex-wrap: nowrap;
+      height: 100%;
+    }
+
+    .col-md-5,
+    .col-md-7 {
+      width: 100%;
+    }
+
+    .col-md-7 {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .preview-img {
+      height: auto;
+      border-radius: 0;
+
+      img {
+        border-radius: 0;
+      }
+    }
+
+    .card-body {
+      flex: 1;
+      padding: 1rem 1.25rem 1.1rem;
+
+      .card-text.content p {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        white-space: normal;
+      }
+
+      .categories,
+      .fa-folder-open {
+        display: none;
+      }
+    }
+
+    /* La portada ya lleva el título: se deja solo para lectores de pantalla */
+    .post-preview:has(.preview-img) .card-title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+}
+
+/* Writeups: sin portada repetida y títulos con marca */
+article header div:has(> .preview-img) {
+  display: none;
+}
+
+article .content h2 {
+  padding-left: 0.75rem;
+  border-left: 4px solid #84cc16;
+}
+
+/* La descripción larga no debe pisar el menú */
+#sidebar .site-subtitle {
+  height: auto;
+  margin-bottom: 1.5rem;
+  -webkit-line-clamp: unset;
+}
