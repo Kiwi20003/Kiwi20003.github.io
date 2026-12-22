@@ -2,7 +2,7 @@
 title: "LFI RFI module"
 date: 2026-09-28 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme]
+tags: [tryhackme, lfi, rfi, rce]
 render_with_liquid: false
 ---
 

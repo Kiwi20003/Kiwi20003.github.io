@@ -2,7 +2,7 @@
 title: "Stickers Shop"
 date: 2026-11-11 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme]
+tags: [tryhackme, facil, xss]
 render_with_liquid: false
 ---
 

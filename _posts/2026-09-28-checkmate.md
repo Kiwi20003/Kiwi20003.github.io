@@ -2,7 +2,7 @@
 title: "Checkmate"
 date: 2026-09-28 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme]
+tags: [tryhackme, facil, fuerza-bruta, hydra, hashcat, diccionarios]
 render_with_liquid: false
 ---
 

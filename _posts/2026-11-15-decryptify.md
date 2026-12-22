@@ -2,7 +2,7 @@
 title: "Decryptify"
 date: 2026-11-15 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme]
+tags: [tryhackme, media, padding-oracle, criptografia, rce]
 render_with_liquid: false
 ---
 
