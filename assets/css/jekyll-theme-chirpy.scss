@@ -49,9 +49,16 @@ html[data-mode='dark'] body {
 #sidebar {
   background-image: radial-gradient(circle at 20% 0%, rgba(132, 204, 22, 0.22), transparent 45%);
 
+  /* Kiwi sin fondo ni marco, con un contorno claro para que se vea sobre oscuro */
   #avatar {
-    background: #fff;
-    box-shadow: 0 0 28px rgba(163, 230, 53, 0.35);
+    background: none;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+
+    img {
+      filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.55)) drop-shadow(0 0 18px rgba(163, 230, 53, 0.35));
+    }
   }
 
   .nav-link.active,
