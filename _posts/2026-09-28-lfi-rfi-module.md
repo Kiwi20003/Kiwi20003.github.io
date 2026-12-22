@@ -1,8 +1,9 @@
 ---
 title: "LFI RFI module"
+description: "Laboratorios de LFI y RFI: path traversal, null bytes, validación de entrada y RCE."
 date: 2026-09-28 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme]
+tags: [tryhackme, lfi, rfi, rce]
 render_with_liquid: false
 ---
 

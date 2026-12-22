@@ -1,8 +1,9 @@
 ---
 title: "Ejotapete"
+description: "Explotación de una versión vulnerable de Drupal y escalada de privilegios mediante SUID."
 date: 2026-11-07 12:00:00 +0100
 categories: [Writeups, DockerLabs]
-tags: [dockerlabs, facil]
+tags: [dockerlabs, facil, drupal, rce, suid]
 render_with_liquid: false
 ---
 

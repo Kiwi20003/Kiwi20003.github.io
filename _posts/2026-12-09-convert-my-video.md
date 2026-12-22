@@ -1,8 +1,9 @@
 ---
 title: "Convert my video"
+description: "Inyección de comandos en un conversor de vídeo y escalada a través de un script programado."
 date: 2026-12-09 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme]
+tags: [tryhackme, media, command-injection, cron]
 render_with_liquid: false
 ---
 

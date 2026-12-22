@@ -1,8 +1,9 @@
 ---
 title: "Cupid's Matchmaker"
+description: "XSS en una encuesta revisada por humanos para robar cookies, con su causa raíz y remediación."
 date: 2026-09-28 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme]
+tags: [tryhackme, xss, robo-de-cookies]
 render_with_liquid: false
 ---
 

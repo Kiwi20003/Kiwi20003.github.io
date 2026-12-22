@@ -1,8 +1,9 @@
 ---
 title: "Smag Grotto"
+description: "Credenciales en un pcap, RCE ciego y escalada en dos pasos hasta root."
 date: 2026-11-28 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme]
+tags: [tryhackme, facil, pcap, rce, cron, sudo]
 render_with_liquid: false
 ---
 

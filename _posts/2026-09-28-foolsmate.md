@@ -1,8 +1,9 @@
 ---
 title: "FoolsMate"
+description: "Fallo de lógica de negocio en una API de ajedrez: interceptar y modificar la jugada con Burp Suite."
 date: 2026-09-28 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme]
+tags: [tryhackme, facil, web, api, logica-de-negocio, burpsuite]
 render_with_liquid: false
 ---
 

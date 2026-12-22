@@ -1,8 +1,9 @@
 ---
 title: "Heartbleed"
+description: "Explotación de Heartbleed (CVE-2014-0160) contra un servicio OpenSSL con Metasploit."
 date: 2026-11-14 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme]
+tags: [tryhackme, facil, heartbleed, metasploit]
 render_with_liquid: false
 ---
 

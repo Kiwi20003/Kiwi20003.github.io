@@ -1,8 +1,9 @@
 ---
 title: "Speed Chatting"
+description: "Acceso inicial aprovechando la subida de la foto de perfil en una aplicación de citas."
 date: 2026-11-24 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme]
+tags: [tryhackme, facil, file-upload]
 render_with_liquid: false
 ---
 

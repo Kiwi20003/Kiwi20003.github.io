@@ -1,8 +1,9 @@
 ---
 title: "Vacaciones"
+description: "Fuerza bruta contra SSH y escalada de privilegios con sudo en una máquina muy fácil."
 date: 2026-09-29 12:00:00 +0100
 categories: [Writeups, DockerLabs]
-tags: [dockerlabs, muy-facil]
+tags: [dockerlabs, muy-facil, fuerza-bruta, ssh, sudo]
 render_with_liquid: false
 ---
 

@@ -1,8 +1,9 @@
 ---
 title: "BookStore"
+description: "LFI en una API Flask para obtener el PIN de la consola Werkzeug, y escalada de privilegios."
 date: 2026-12-11 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme]
+tags: [tryhackme, facil, api, lfi, fuzzing, rce]
 render_with_liquid: false
 ---
 

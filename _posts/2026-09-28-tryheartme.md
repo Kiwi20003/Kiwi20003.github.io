@@ -1,8 +1,9 @@
 ---
 title: "TryHeartMe"
+description: "Vulnerabilidad en JWT para comprar un producto oculto en una tienda web."
 date: 2026-09-28 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme]
+tags: [tryhackme, facil, web, jwt]
 render_with_liquid: false
 ---
 

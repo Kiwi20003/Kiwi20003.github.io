@@ -1,8 +1,9 @@
 ---
 title: "Extraviado"
+description: "Credenciales codificadas en base64, acceso por SSH y escalada a través de archivos ocultos."
 date: 2026-11-14 12:00:00 +0100
 categories: [Writeups, DockerLabs]
-tags: [dockerlabs, facil]
+tags: [dockerlabs, facil, ssh, base64]
 render_with_liquid: false
 ---
 

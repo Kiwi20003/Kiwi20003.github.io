@@ -1,8 +1,9 @@
 ---
 title: "WalkingDead"
+description: "Una ruta oculta en el código fuente da ejecución remota de comandos; escalada mediante SUID."
 date: 2026-10-01 12:00:00 +0100
 categories: [Writeups, DockerLabs]
-tags: [dockerlabs, facil]
+tags: [dockerlabs, facil, fuzzing, rce, suid]
 render_with_liquid: false
 ---
 

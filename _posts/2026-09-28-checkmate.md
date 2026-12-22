@@ -1,8 +1,9 @@
 ---
 title: "Checkmate"
+description: "Auditoría de contraseñas por niveles: Hydra, diccionarios personalizados con datos OSINT y hashcat."
 date: 2026-09-28 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme]
+tags: [tryhackme, facil, fuerza-bruta, hydra, hashcat, diccionarios]
 render_with_liquid: false
 ---
 
