@@ -2,7 +2,7 @@
 title: "Publisher"
 date: 2026-10-04 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme, facil, rce, suid]
+tags: [tryhackme]
 render_with_liquid: false
 ---
 

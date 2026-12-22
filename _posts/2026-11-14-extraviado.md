@@ -2,7 +2,7 @@
 title: "Extraviado"
 date: 2026-11-14 12:00:00 +0100
 categories: [Writeups, DockerLabs]
-tags: [dockerlabs, facil, ssh, base64]
+tags: [dockerlabs, facil]
 render_with_liquid: false
 ---
 

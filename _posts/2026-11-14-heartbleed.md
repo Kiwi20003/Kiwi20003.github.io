@@ -2,7 +2,7 @@
 title: "Heartbleed"
 date: 2026-11-14 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme, facil, heartbleed, metasploit]
+tags: [tryhackme]
 render_with_liquid: false
 ---
 
