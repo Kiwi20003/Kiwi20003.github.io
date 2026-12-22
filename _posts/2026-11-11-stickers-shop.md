@@ -3,7 +3,7 @@ title: "Stickers Shop"
 description: "Blind XSS en un formulario de feedback para leer un archivo interno del servidor."
 date: 2026-11-11 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme, facil, xss]
+tags: [tryhackme, fácil, xss]
 image:
   path: /assets/img/portadas/stickers-shop.png
   alt: "Portada del writeup de Stickers Shop"
@@ -28,7 +28,7 @@ ping -c 1 <vmip>
 
 Un TTL cercano a 64 sugiere un host Linux.
 
-Continuo con un escaneo completo de puertos con nmap:
+Continúo con un escaneo completo de puertos con nmap:
 
 ```bash
 nmap -sVC -p- --min-rate 5000 <vmip> -oG nmap
@@ -65,7 +65,7 @@ Al navegar a la web se trata de una tienda de pegatinas. Dentro de la página ha
 
 El enunciado indica que toda la infraestructura de la empresa está alojada en el mismo servidor, y que el objetivo es leer `http://<vmip>:8080/flag.txt`. Con esto claro, construyo un payload que:
 
-1. Cierra el `<textarea>` en el que se inserta el feedback, para que el navegador interprete lo siguiente como HTML/JS en lugar de texto plano dentro del campo.
+1. Cierra el `<textarea>` en el que se inserta el feedback, para que el navegador intérprete lo siguiente como HTML/JS en lugar de texto plano dentro del campo.
 2. Hace un `fetch` a `flag.t``xt` desde el propio origen del servidor (`127.0.0.1:8080`), aprovechando que el script se ejecutará en el navegador de quien revise el feedback.
 3. Exfiltra el contenido leído hacia un servidor controlado por mí, codificándolo como parámetro GET.
 
@@ -87,7 +87,7 @@ Y envío el siguiente payload en el formulario de feedback:
 </script>
 ```
 
-Y al cabo de un tiempo llega la peticion GET con la flag.
+Y al cabo de un tiempo llega la petición GET con la flag.
 
 ![Captura de Stickers Shop](/assets/img/writeups/stickers-shop/flag.png)
 

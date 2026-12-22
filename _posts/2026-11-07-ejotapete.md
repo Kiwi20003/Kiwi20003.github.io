@@ -3,7 +3,7 @@ title: "Ejotapete"
 description: "Explotación de una versión vulnerable de Drupal y escalada de privilegios mediante SUID."
 date: 2026-11-07 12:00:00 +0100
 categories: [Writeups, DockerLabs]
-tags: [dockerlabs, facil, drupal, rce, suid]
+tags: [dockerlabs, fácil, drupal, rce, suid]
 image:
   path: /assets/img/portadas/ejotapete.png
   alt: "Portada del writeup de Ejotapete"
@@ -12,7 +12,7 @@ render_with_liquid: false
 
 ## Resumen
 
-Es una maquina de dificultad fácil en la que se tiene que explotar una version de drupal vulnerable y luego escalar privilegios vía SUID.
+Es una máquina de dificultad fácil en la que se tiene que explotar una versión de drupal vulnerable y luego escalar privilegios vía SUID.
 
 ## Enumeración
 

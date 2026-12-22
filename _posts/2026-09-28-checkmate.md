@@ -3,7 +3,7 @@ title: "Checkmate"
 description: "Auditoría de contraseñas por niveles: Hydra, diccionarios personalizados con datos OSINT y hashcat."
 date: 2026-09-28 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme, facil, fuerza-bruta, hydra, hashcat, diccionarios]
+tags: [tryhackme, fácil, fuerza-bruta, hydra, hashcat, diccionarios]
 image:
   path: /assets/img/portadas/checkmate.png
   alt: "Portada del writeup de Checkmate"
@@ -11,9 +11,9 @@ render_with_liquid: false
 ---
 
 ## Resumen
-Checkmate es un laboratorio de dificultad facil en el que nos piden que hagamos una auditoria de las contraseñas de Marco en el que tendremos que usar herramientas de fuerza bruta, crear nuestros propios diccionarios segun los habitos e informacion de la victima, crackear hashes.
+Checkmate es un laboratorio de dificultad fácil en el que nos piden que hagamos una auditoría de las contraseñas de Marco en el que tendremos que usar herramientas de fuerza bruta, crear nuestros propios diccionarios según los hábitos e información de la víctima, crackear hashes.
 
-## Enumeracion
+## Enumeración
 
 Empiezo haciendo un ping primero para hacerme una idea de que sistema operativo usa dependiendo del TTL.
 `ping -c 1 vmip`
@@ -26,9 +26,9 @@ PING 10.130.151.132 (10.130.151.132) 56(84) bytes of data.
 rtt min/avg/max/mdev = 27.169/27.169/27.169/0.000 ms
 ```
 
-Con esto puedo saber que es una maquina linux.
+Con esto puedo saber que es una máquina linux.
 
-Sigo haciendo un nmap para descubrir que puertos tiene abiertos, que alojan y sus respectivas versiones.
+Sigo haciendo un nmap para descubrir qué puertos tiene abiertos, que alojan y sus respectivas versiones.
 
 `nmap -sVC vmip`
 ```
@@ -62,7 +62,7 @@ Nmap done: 1 IP address (1 host up) scanned in 19.29 seconds
 
 Veo que tiene un SSH y luego tiene varias webs cada una en un puerto diferente. Empiezo entrando a la del puerto `5000` e investigo.
 
-## Analisis puerto 5000
+## Análisis puerto 5000
 
 Al entrar veo que es una web en la que se separa por 5 niveles, y que para pasar al siguiente piden la contraseña del anterior. Piden lo mismo que lo que pide thm para completar la sala.
 
@@ -70,31 +70,31 @@ El primer nivel dice que Marco a levantado un firewall en el puerto 5001 pero qu
 
 ## Nivel 1 
 
-Al entrar sale un panel de login basico en el que piden un usuario y una contraseña asi que decido usar hydra para poder conseguir la contraseña.
+Al entrar sale un panel de login básico en el que piden un usuario y una contraseña así que decido usar hydra para poder conseguir la contraseña.
 
 ```
  hydra -l admin -P /usr/share/wordlists/rockyou.txt -s 5001 10.128.142.64 http-post-form "/login:username=^USER^&password=^PASS^:F=Invalid credentials."  
 ```
 `[5001][http-post-form] host: 10.128.142.64   login: admin   password: 12345`
 
-Inicio sesion con las credenciales y al entrar veo el panel del firewall pero no deja interactuar con mucho asi que pongo la contraseña en la web principal y me deja pasar al siguiente nivel.
+Inicio sesión con las credenciales y al entrar veo el panel del firewall pero no deja interactuar con mucho así que pongo la contraseña en la web principal y me deja pasar al siguiente nivel.
 
 
 ## Nivel 2
 El segundo nivel nos dice que marco a creado un panel de login de empleados en el 5002 y que uso de contraseña palabras comunes de la empresa.
 
-Al entrar a la web veo que es una web para poder buscar puestos libres que tambien tiene un login para empleados.
+Al entrar a la web veo que es una web para poder buscar puestos libres que también tiene un login para empleados.
 
-Para hacer la wordlist con palabras de la web acabe usando `wget` con `grep` pero tambien se puede usar `cewl`
+Para hacer la wordlist con palabras de la web acabe usando `wget` con `grep` pero también se puede usar `cewl`
 `wget -q -O - http://vmip:5002 | grep -oP '\w{4,}' | sort -u > wordlist.txt`
 
 Desglose:
 `-q` pone el modo silencioso (sin barra de progreso ni logs)
 `-O -` En vez de guardar el archivo manda el contenido descargado a stdout
-`grep -o` Solo enseña la parte que coincide no la linea completa.
+`grep -o` Solo enseña la parte que coincide no la línea completa.
 `P` Usa la sintaxis de expresiones regulares de Perl.
-`\w{4,}` Cualquier palabra de 4 caracteres o mas.
-`sort` Ordena alfabeticamente
+`\w{4,}` Cualquier palabra de 4 caracteres o más.
+`sort` Ordena alfabéticamente
 `-u` Elimina duplicados.
 
 Comando`cewl`:
@@ -105,7 +105,7 @@ Una vez ya con la wordlist hecha vuelvo a usar hydra para sacar la contraseña.
 
 `hydra -l marco -P wordlist.txt -s 5002 vmip http-post-form "/login:username=^USER^&password=^PASS^:F=Invalid credentials."`
 
-Despues de ejecutar hydra al poco tiempo nos da la contraseña.
+Después de ejecutar hydra al poco tiempo nos da la contraseña.
 
 `[5002][http-post-form] host: 10.130.130.96   login: marco   password: excellence`
 
@@ -113,10 +113,10 @@ Al poner la contraseña nos entra a la cuenta de marco en la que nos sale su nom
 
 ## Nivel 3
 
-Nos piden que consigamos la contraseña de Marco basandonos en su informacion personal.
+Nos piden que consigamos la contraseña de Marco basándonos en su información personal.
 Al entrar al puerto 5003 veo que hay un panel de login que pide usuario y contraseña. 
 
-Como se que no voy a conseguir nada aqui vuelvo al nivel anterior y uso los datos que se enseñan ahi para generar una wordlist con cupp.
+Como sé que no voy a conseguir nada aquí vuelvo al nivel anterior y uso los datos que se enseñan ahí para generar una wordlist con cupp.
 
 `cupp -i`
 
@@ -132,7 +132,7 @@ Y relleno el nombre, apellido, alias y fecha de nacimiento.
 Ahora uso hydra con la wordlist personalizada para conseguir la contraseña.
 `hydra -l marco -P marco.txt -s 5003 vmip http-post-form "/login:username=^USER^&password=^PASS^:F=Invalid credentials."`
 
-Y despues de un rato consigo la contraseña.
+Y después de un rato consigo la contraseña.
 `[5003][http-post-form] host: 10.130.130.96   login: marco   password: Bianchi2495`
 
 ## Nivel 4
@@ -141,11 +141,11 @@ Inicio sesión y veo que es una red social en la que marco tiene 2 post y uno ex
 
 Este nivel pide que consigamos el nombre original de la foto de perfil de marco ya que esta plataforma por privacidad hashea el nombre original en SHA256.
 
-Empiezo consiguiendo el hash inspeccionando la pagina.
+Empiezo consiguiendo el hash inspeccionando la página.
 
 `d34a569ab7aaa54dacd715ae64953455d86b768846cd0085ef4e9e7471489b7b`
 
-Primero la pase por https://crackstation.net/.
+Primero la pasé por https://crackstation.net/.
 
 Me dio el resultado aunque quise crackearlo con hashcat para aprender sobre la herramienta.
 
@@ -158,9 +158,9 @@ Ponemos el resultado y pasamos al siguiente nivel.
 
 ## Nivel 5
 
-Para el ultimo nivel nos piden que consigamos la contraseña del SSH de marco usando los tips que dio sobre su contraseña en redes.
+Para el último nivel nos piden que consigamos la contraseña del SSH de marco usando los tips que dio sobre su contraseña en redes.
 
-Marco dice que su truco para una contraseña segura es usar una palabra clave de la empresa. Poner la primera mayuscula, luego añadirle el año o cualquier otro numero y poner una `!` al final.
+Marco dice que su truco para una contraseña segura es usar una palabra clave de la empresa. Poner la primera mayúscula, luego añadirle el año o cualquier otro número y poner una `!` al final.
 
 
 Leyendo esto decido usar crunch para hacer un diccionario personalizado.
@@ -173,7 +173,7 @@ Una vez creado el diccionario uso hydra en contra del SSH.
 `hydra -l marco -P crunch.txt  ssh://10.130.130.96 `
 
 
-Despues de un rato consigo la contraseña asi acabando el lab.
+Después de un rato consigo la contraseña así acabando el lab.
 
 `[22][ssh] host: 10.130.178.254   login: marco   password: Security2024!
 `

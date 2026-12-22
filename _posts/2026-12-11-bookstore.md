@@ -3,7 +3,7 @@ title: "BookStore"
 description: "LFI en una API Flask para obtener el PIN de la consola Werkzeug, y escalada de privilegios."
 date: 2026-12-11 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme, facil, api, lfi, fuzzing, rce]
+tags: [tryhackme, fácil, api, lfi, fuzzing, rce]
 image:
   path: /assets/img/portadas/bookstore.png
   alt: "Portada del writeup de BookStore"
@@ -125,7 +125,7 @@ renderUsers();
 
 Aquí puedo ver el funcionamiento de la API: coge el hostname de la página y le añade el puerto 5000, que ya habíamos visto que correspondía al Werkzeug, así que probablemente sea la API. Luego monta la URL `http://<host>:5000/api/v2/resources/books/random4`, hace un fetch y devuelve el JSON; si falla, solo escribe el error en la consola.
 
-Con el comentario del final podemos saber que antes había un v1 vulnerable a LFI así que pivoto al Werkzeug para probar si sigue activa la version.
+Con el comentario del final podemos saber que antes había un v1 vulnerable a LFI así que pivoto al Werkzeug para probar si sigue activa la versión.
 
 ## Análisis puerto 5000
 
@@ -176,13 +176,13 @@ Entro a la API:
 <p>/api/v2/resources/books?author=J.K. Rowling&published=2003 (Search by a combination of 2 or more parameters)</p>
 ```
 
-Veo los parámetros para sacar datos de la API. El `/v2` confirma que probablemente todavia se pueda usar la `/v1`.
+Veo los parámetros para sacar datos de la API. El `/v2` confirma que probablemente todavía se pueda usar la `/v1`.
 
 Ya que tenemos los parámetros que podemos usar en la `/v2` fuzzeo los parámetros pero de la `/v1` a ver si hay alguno inusual.
 
 `wfuzz -w /usr/share/wordlists/dirb/common.txt --hc=404 "http://<vmip>:5000/api/v1/resources/books?FUZZ=/etc/passwd"`
 
-La idea es fuzzear el _nombre_ del parámetro usando `/etc/passwd` para ver que parámetro es vulnerable a LFI ya que los demás se comportaran diferentes.
+La idea es fuzzear el _nombre_ del parámetro usando `/etc/passwd` para ver qué parámetro es vulnerable a LFI ya que los demás se comportaran diferentes.
 
 ```
 ********************************************************
