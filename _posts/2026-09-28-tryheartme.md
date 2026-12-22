@@ -3,7 +3,7 @@ title: "TryHeartMe"
 description: "Vulnerabilidad en JWT para comprar un producto oculto en una tienda web."
 date: 2026-09-28 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme, facil, web, jwt]
+tags: [tryhackme, fácil, web, jwt]
 image:
   path: /assets/img/portadas/tryheartme.png
   alt: "Portada del writeup de TryHeartMe"
@@ -11,14 +11,14 @@ render_with_liquid: false
 ---
 
 ### Resumen
-TryHeart me es una maquina de web de dificultad facil en la que nos piden que compremos un producto oculto llamado ValenFlag y  en la que se puede vulnerar el (JWT) ya que no tiene ningún tipo de seguridad y se puede modificar sin utilizar la firma. 
+TryHeart me es una máquina de web de dificultad fácil en la que nos piden que compremos un producto oculto llamado ValenFlag y  en la que se puede vulnerar el (JWT) ya que no tiene ningún tipo de seguridad y se puede modificar sin utilizar la firma. 
 
 
 
 ## Vector de ataque
 
-### Enumeracion 
-Empiezo haciendo un nmap a la maquina objetivo con `nmap -sVC`
+### Enumeración 
+Empiezo haciendo un nmap a la máquina objetivo con `nmap -sVC`
 `nmap -sVC vmip`
 
 ```
@@ -44,8 +44,8 @@ Nmap done: 1 IP address (1 host up) scanned in 8.67 seconds
 Veo que tiene abierto un SSH en el puerto 22 y un servidor web en el puerto 5000.
 Voy a empezar analizando la web.
 
-### Analisis del puerto 5000
-Empiezo haciendo un curl a la pagina para extraer mas informacion.
+### Análisis del puerto 5000
+Empiezo haciendo un curl a la página para extraer más información.
 
 `curl 10.130.153.51:5000 `
 ````
@@ -153,9 +153,9 @@ Empiezo haciendo un curl a la pagina para extraer mas informacion.
 ````
 
 
-Ya con el curl y entrando a la web veo que es una tienda con tematica de SanValentin en la que te puede loggear. 
+Ya con el curl y entrando a la web veo que es una tienda con temática de SanValentin en la que te puede loggear. 
 
-Sigo usando gobuster para ver si hay algun subdirectorio de utilidad.
+Sigo usando gobuster para ver si hay algún subdirectorio de utilidad.
 `gobuster dir -u http://10.128.164.142:5000   -w /usr/share/wordlists/dirb/common.txt `
 ````
 ===============================================================
@@ -181,20 +181,20 @@ Finished
 
 ````
 
-Veo que hay un subdirectorio llamado `admin` y al entrar me salta un error 403 Forbbiden probablemente nos dejara entrar si consigo ser admin.
+Veo que hay un subdirectorio llamado `admin` y al entrar me salta un error 403 Forbbiden probablemente nos dejará entrar si consigo ser admin.
 
 
-Al crear la cuenta veo que sale un indicador de creditos que es para comprar en la tienda y luego al entrar a cualquier producto veo que tengo el rango de `User`
+Al crear la cuenta veo que sale un indicador de créditos que es para comprar en la tienda y luego al entrar a cualquier producto veo que tengo el rango de `User`
 
-Al interceptar una peticion con burpsuite veo que se asigna un JWT. `Cookie: tryheartme_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFhQGdtYWlsLmNvbSIsInJvbGUiOiJ1c2VyIiwiY3JlZGl0cyI6MCwiaWF0IjoxNzg4ODE1NTI0LC`
+Al interceptar una petición con burpsuite veo que se asigna un JWT. `Cookie: tryheartme_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFhQGdtYWlsLmNvbSIsInJvbGUiOiJ1c2VyIiwiY3JlZGl0cyI6MCwiaWF0IjoxNzg4ODE1NTI0LC`
 
-Al copiar la cookie me doy cuenta de que me da mas informacion asi que la decodifico ya que me va a hacer el trabajo mas facil.
+Al copiar la cookie me doy cuenta de que me da más información así que la decodifico ya que me va a hacer el trabajo más fácil.
 `Cookie:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFhQGdtYWlsLmNvbSIsInJvbGUiOiJ1c2VyIiwiY3JlZGl0cyI6MCwiaWF0IjoxNzg4ODE1NTI0LCJ0aGVtZSI6InZhbGVudGluZSJ9.l9ut4fhDGcodDq4knW3e6ofkD7xCTeHYZvOi76tQ-bw`
 
 
-Viendo esto y que se son asigna el rango de `User` me indica que igual podria cambiar el valor del token a mi favor para conseguir admin.
+Viendo esto y que se son asigna el rango de `User` me indica que igual podría cambiar el valor del token a mi favor para conseguir admin.
 
-Pase el valor del token por https://www.jwt.io/ y al decodificarlo me dio este valor.
+Pasé el valor del token por https://www.jwt.io/ y al decodificarlo me dio este valor.
 
 Header decodificado:
 ```
@@ -224,7 +224,7 @@ Payload decodificado:
 }
 ````
 
-Voy a la web para codificar el role por `admin` y me pongo algunos creditos.
+Voy a la web para codificar el role por `admin` y me pongo algunos créditos.
 ````
 {
   "email": "aa@gmail.com",
@@ -235,15 +235,15 @@ Voy a la web para codificar el role por `admin` y me pongo algunos creditos.
 }
 ````
 
-Al codificarlo se queda asi:
+Al codificarlo se queda así:
 ````
 eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFhQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImNyZWRpdHMiOjk5OTksImlhdCI6MTc4ODgxNTUyNCwidGhlbWUiOiJ2YWxlbnRpbmUifQ.egIn2TMoFZpxUmr4d144i6jDGFntF7VWcD7zAIZyziE
 ````
 
-Al cambiar la cookie y refrescar la pagina veo que han cambiado mis creditos y mi rango asi que ahora pruebo el subdirectorio de `admin` y veo que me deja entrar y esta el objeto que nos piden. Asi que al comprarlo me da la flag.
+Al cambiar la cookie y refrescar la página veo que han cambiado mis créditos y mi rango así que ahora pruebo el subdirectorio de `admin` y veo que me deja entrar y está el objeto que nos piden. Así que al comprarlo me da la flag.
 
 ![Captura de TryHeartMe](/assets/img/writeups/tryheartme/flag.png)
 
-Luego volvi a probar a codificar de nuevo pero cambiando el apartado de `secret` que equivale a la firma en la web de https://www.jwt.io/ y al volver a probar vi que seguia funcionando igual asi que asi se que el servidor no comprobaba la firma.  
+Luego volví a probar a codificar de nuevo pero cambiando el apartado de `secret` que equivale a la firma en la web de https://www.jwt.io/ y al volver a probar vi que seguía funcionando igual así que así sé que el servidor no comprobaba la firma.  
 ### Cosas aprendidas
-1. **Manipulacion JWT:** Aprendi ya que si la cookie o el token no esta bien firmado o carece de medidas de seguridad y ademas guarda valores importantes como el rango y los creditos puede ser facilmente cambiado para ganar privilegios.
+1. **Manipulación JWT:** Aprendí ya que si la cookie o el token no está bien firmado o carece de medidas de seguridad y además guarda valores importantes como el rango y los créditos puede ser fácilmente cambiado para ganar privilegios.

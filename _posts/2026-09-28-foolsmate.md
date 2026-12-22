@@ -3,7 +3,7 @@ title: "FoolsMate"
 description: "Fallo de lógica de negocio en una API de ajedrez: interceptar y modificar la jugada con Burp Suite."
 date: 2026-09-28 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme, facil, web, api, logica-de-negocio, burpsuite]
+tags: [tryhackme, fácil, web, api, lógica-de-negocio, burpsuite]
 image:
   path: /assets/img/portadas/foolsmate.png
   alt: "Portada del writeup de FoolsMate"
@@ -11,19 +11,19 @@ render_with_liquid: false
 ---
 
 ## Resumen 
- Fools mate es una maquina de dificultad facil en la que nos piden que ganemos a un bot en ajedrez pero de otra forma diferente a la convencional.
+ Fools mate es una máquina de dificultad fácil en la que nos piden que ganemos a un bot en ajedrez pero de otra forma diferente a la convencional.
 
 
-## Analisis de la web
+## Análisis de la web
 
 Me piden que entre por un navegador a la ip proporcionada.
 
-Al entrar veo que es una web de ajedrez en la que ya hay una partida empezada y pide que tenemos que ganarle en un movimiento. Y el unico movimiento que se puede hacer para completarlo al intentar hacerlo sale un mensaje que pone que nos apagara el ordenador si intentamos eso.
+Al entrar veo que es una web de ajedrez en la que ya hay una partida empezada y pide que tenemos que ganarle en un movimiento. Y el único movimiento que se puede hacer para completarlo al intentar hacerlo sale un mensaje que pone que nos apagará el ordenador si intentamos eso.
 ![Captura de FoolsMate](/assets/img/writeups/foolsmate/chess.png)
 
-## Explotacion
+## Explotación
 
-Al ver eso intento interceptar con burpsuite la peticion que se mada al mover una pieza.
+Al ver eso intento interceptar con burpsuite la petición que se mada al mover una pieza.
 ```
 POST /api/move HTTP/1.1
 Host: vmip
@@ -41,7 +41,7 @@ Priority: u=0
 {"from":"a1","to":"a7"}
 ```
 
-Veo que hace una peticion a la api para moverlo y abajo pone desde que posicion se mueve y hasta cual. Al ver esto decido cambiarlo para ver si modificando la peticion consigo hacerlo en vez de usar el metodo tradicional.
+Veo que hace una petición a la api para moverlo y abajo pone desde que posición se mueve y hasta cual. Al ver esto decido cambiarlo para ver si modificando la petición consigo hacerlo en vez de usar el método tradicional.
 ```
 POST /api/move HTTP/1.1
 Host: vmip
@@ -59,7 +59,7 @@ Priority: u=0
 {"from":"a1","to":"a8"}
 ```
 
-Y al volver a mandar la peticion veo que se ha completado:
+Y al volver a mandar la petición veo que se ha completado:
 ```
 HTTP/1.1 200 OK
 X-Powered-By: Express
@@ -74,7 +74,7 @@ Keep-Alive: timeout=5
 {"ok":true,"move":"a1a8","fen":"R5k1/5ppp/8/8/8/8/5PPP/6K1 b - - 1 1","status":"checkmate","turn":"b","winner":"white","flag":"THM{flag}"}
 ```
 
-Esto pasa por una falta de la implementacion de reglas en el backend. El servidor confía en que el cliente solo le va a mandar movimientos legales, porque en el uso normal (con el navegador) así es. Pero al ser una API REST accesible no hay nada que impida construir una peticion eligiendo las casillas que quieras.
+Esto pasa por una falta de la implementación de reglas en el backend. El servidor confía en que el cliente solo le va a mandar movimientos legales, porque en el uso normal (con el navegador) así es. Pero al ser una API REST accesible no hay nada que impida construir una petición eligiendo las casillas que quieras.
 
-## Mitigacion 
-Validar las jugadas server-side con una libreria de ajedrez. Asi validando todo antes de aplicar el movimiento en vez de fiarte del cliente
+## Mitigación 
+Validar las jugadas server-side con una librería de ajedrez. Así validando todo antes de aplicar el movimiento en vez de fiarte del cliente

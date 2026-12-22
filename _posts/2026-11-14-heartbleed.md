@@ -3,7 +3,7 @@ title: "Heartbleed"
 description: "Explotación de Heartbleed (CVE-2014-0160) contra un servicio OpenSSL con Metasploit."
 date: 2026-11-14 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme, facil, heartbleed, metasploit]
+tags: [tryhackme, fácil, heartbleed, metasploit]
 image:
   path: /assets/img/portadas/heartbleed.png
   alt: "Portada del writeup de Heartbleed"
@@ -181,7 +181,7 @@ Busco la vulnerabilidad.
 msf > search heartbleed
 ```
 
-Elijo el módulo `auxiliary/scanner/ssl/openssl_heartbleed` en este caso el numero 4.
+Elijo el módulo `auxiliary/scanner/ssl/openssl_heartbleed` en este caso el número 4.
 
 ```text
 4  auxiliary/scanner/ssl/openssl_heartbleed    2014-04-07    normal    Yes    OpenSSL Heartbeat (Heartbleed) Information Leak

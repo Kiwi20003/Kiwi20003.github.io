@@ -3,7 +3,7 @@ title: "Decryptify"
 description: "Predicción de un código de invitación, padding oracle y ejecución remota de comandos."
 date: 2026-11-15 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme, media, padding-oracle, criptografia, rce]
+tags: [tryhackme, media, padding-oracle, criptografía, rce]
 image:
   path: /assets/img/portadas/decryptify.png
   alt: "Portada del writeup de Decryptify"

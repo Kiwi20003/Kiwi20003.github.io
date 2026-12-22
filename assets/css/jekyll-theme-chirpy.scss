@@ -171,3 +171,64 @@ article .content h2 {
   margin-bottom: 1.5rem;
   -webkit-line-clamp: unset;
 }
+
+/* Filtro por dificultad del inicio */
+.filtro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+
+  &[hidden] {
+    display: none;
+  }
+
+  .filtro-titulo {
+    margin-right: 0.25rem;
+    color: var(--text-muted-color);
+  }
+
+  button {
+    min-height: 2.5rem;
+    padding: 0.35rem 1rem;
+    border: 1px solid var(--card-border-color, rgba(128, 128, 128, 0.3));
+    border-radius: 2rem;
+    background: var(--card-bg);
+    color: var(--text-color);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+
+    small {
+      margin-left: 0.35rem;
+      color: var(--text-muted-color);
+      font-variant-numeric: tabular-nums;
+    }
+
+    &:hover {
+      border-color: #84cc16;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--link-color);
+      outline-offset: 2px;
+    }
+
+    &[aria-pressed='true'] {
+      border-color: #a3e635;
+      background: #a3e635;
+      color: #132004;
+
+      small {
+        color: #132004;
+      }
+    }
+  }
+}
+
+#post-list {
+  margin-top: 1.25rem;
+
+  .card-wrapper[hidden] {
+    display: none;
+  }
+}
