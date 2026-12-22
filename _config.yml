@@ -16,7 +16,7 @@ timezone: Europe/Madrid
 
 title: Kiwi20003 # the main title
 
-tagline: Mi blog personal # it will display as the subtitle
+tagline: Aqui teneis todos mis writeups de una forma mas accesible.    # it will display as the subtitle
 
 description: >- # used by seo meta and the atom feed
   Blog personal de Kiwi20003.
@@ -98,7 +98,7 @@ theme_mode: # [light | dark]
 cdn:
 
 # the avatar on sidebar, support local or CORS resources
-avatar:
+avatar: https://github.com/Kiwi20003.png
 
 # The URL of the site-wide social preview image used in SEO `og:image` meta tag.
 # It can be overridden by a customized `page.image` in front matter.
