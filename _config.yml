@@ -222,6 +222,7 @@ exclude:
   - tools
   - README.md
   - LICENSE
+  - PRODUCT.md
   - purgecss.js
   - "*.config.js"
   - "package*.json"
