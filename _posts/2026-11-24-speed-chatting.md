@@ -2,7 +2,7 @@
 title: "Speed Chatting"
 date: 2026-11-24 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme, facil, file-upload]
+tags: [tryhackme]
 render_with_liquid: false
 ---
 

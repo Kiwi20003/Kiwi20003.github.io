@@ -2,7 +2,7 @@
 title: "Vacaciones"
 date: 2026-09-29 12:00:00 +0100
 categories: [Writeups, DockerLabs]
-tags: [dockerlabs, muy-facil, fuerza-bruta, ssh, sudo]
+tags: [dockerlabs, muy-facil]
 render_with_liquid: false
 ---
 
