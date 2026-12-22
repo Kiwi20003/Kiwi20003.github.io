@@ -4,6 +4,9 @@ description: "RCE ciego para el acceso inicial, clave SSH expuesta y escalada a 
 date: 2026-10-04 12:00:00 +0100
 categories: [Writeups, TryHackMe]
 tags: [tryhackme, facil, rce, suid]
+image:
+  path: /assets/img/portadas/publisher.png
+  alt: "Portada del writeup de Publisher"
 render_with_liquid: false
 ---
 

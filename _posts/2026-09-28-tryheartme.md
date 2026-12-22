@@ -4,6 +4,9 @@ description: "Vulnerabilidad en JWT para comprar un producto oculto en una tiend
 date: 2026-09-28 12:00:00 +0100
 categories: [Writeups, TryHackMe]
 tags: [tryhackme, facil, web, jwt]
+image:
+  path: /assets/img/portadas/tryheartme.png
+  alt: "Portada del writeup de TryHeartMe"
 render_with_liquid: false
 ---
 

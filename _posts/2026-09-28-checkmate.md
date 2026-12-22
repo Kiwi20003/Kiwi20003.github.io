@@ -4,6 +4,9 @@ description: "Auditoría de contraseñas por niveles: Hydra, diccionarios person
 date: 2026-09-28 12:00:00 +0100
 categories: [Writeups, TryHackMe]
 tags: [tryhackme, facil, fuerza-bruta, hydra, hashcat, diccionarios]
+image:
+  path: /assets/img/portadas/checkmate.png
+  alt: "Portada del writeup de Checkmate"
 render_with_liquid: false
 ---
 

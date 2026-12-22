@@ -4,6 +4,9 @@ description: "Predicción de un código de invitación, padding oracle y ejecuci
 date: 2026-11-15 12:00:00 +0100
 categories: [Writeups, TryHackMe]
 tags: [tryhackme, media, padding-oracle, criptografia, rce]
+image:
+  path: /assets/img/portadas/decryptify.png
+  alt: "Portada del writeup de Decryptify"
 render_with_liquid: false
 ---
 

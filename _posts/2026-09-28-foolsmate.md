@@ -4,6 +4,9 @@ description: "Fallo de lógica de negocio en una API de ajedrez: interceptar y m
 date: 2026-09-28 12:00:00 +0100
 categories: [Writeups, TryHackMe]
 tags: [tryhackme, facil, web, api, logica-de-negocio, burpsuite]
+image:
+  path: /assets/img/portadas/foolsmate.png
+  alt: "Portada del writeup de FoolsMate"
 render_with_liquid: false
 ---
 

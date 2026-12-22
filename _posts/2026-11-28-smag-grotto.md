@@ -4,6 +4,9 @@ description: "Credenciales en un pcap, RCE ciego y escalada en dos pasos hasta r
 date: 2026-11-28 12:00:00 +0100
 categories: [Writeups, TryHackMe]
 tags: [tryhackme, facil, pcap, rce, cron, sudo]
+image:
+  path: /assets/img/portadas/smag-grotto.png
+  alt: "Portada del writeup de Smag Grotto"
 render_with_liquid: false
 ---
 

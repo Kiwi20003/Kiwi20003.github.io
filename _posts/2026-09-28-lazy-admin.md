@@ -4,6 +4,9 @@ description: "De la enumeración web a un panel de administración, subida de re
 date: 2026-09-28 12:00:00 +0100
 categories: [Writeups, TryHackMe]
 tags: [tryhackme, file-upload, sudo]
+image:
+  path: /assets/img/portadas/lazy-admin.png
+  alt: "Portada del writeup de Lazy admin"
 render_with_liquid: false
 ---
 

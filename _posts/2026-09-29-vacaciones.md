@@ -4,6 +4,9 @@ description: "Fuerza bruta contra SSH y escalada de privilegios con sudo en una 
 date: 2026-09-29 12:00:00 +0100
 categories: [Writeups, DockerLabs]
 tags: [dockerlabs, muy-facil, fuerza-bruta, ssh, sudo]
+image:
+  path: /assets/img/portadas/vacaciones.png
+  alt: "Portada del writeup de Vacaciones"
 render_with_liquid: false
 ---
 
