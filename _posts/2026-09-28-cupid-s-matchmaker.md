@@ -5,8 +5,10 @@ date: 2026-09-28 12:00:00 +0100
 categories: [Writeups, TryHackMe]
 tags: [tryhackme, xss, robo-de-cookies]
 image:
-  path: /assets/img/portadas/cupid-s-matchmaker.png
+  path: /assets/img/portadas/cupid-s-matchmaker-v2.png
   alt: "Portada del writeup de Cupid's Matchmaker"
+tipo: web
+cadena: ["XSS", "robo de cookies"]
 render_with_liquid: false
 ---
 

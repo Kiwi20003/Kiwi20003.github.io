@@ -5,8 +5,10 @@ date: 2026-11-15 12:00:00 +0100
 categories: [Writeups, TryHackMe]
 tags: [tryhackme, media, padding-oracle, criptografía, rce]
 image:
-  path: /assets/img/portadas/decryptify.png
+  path: /assets/img/portadas/decryptify-v2.png
   alt: "Portada del writeup de Decryptify"
+tipo: cripto
+cadena: ["padding oracle", "RCE"]
 render_with_liquid: false
 ---
 

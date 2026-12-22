@@ -5,8 +5,10 @@ date: 2026-11-07 12:00:00 +0100
 categories: [Writeups, DockerLabs]
 tags: [dockerlabs, fácil, drupal, rce, suid]
 image:
-  path: /assets/img/portadas/ejotapete.png
+  path: /assets/img/portadas/ejotapete-v2.png
   alt: "Portada del writeup de Ejotapete"
+tipo: rce
+cadena: ["Drupalgeddon2", "SUID"]
 render_with_liquid: false
 ---
 

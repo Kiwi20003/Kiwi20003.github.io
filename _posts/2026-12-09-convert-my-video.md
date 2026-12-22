@@ -5,8 +5,10 @@ date: 2026-12-09 12:00:00 +0100
 categories: [Writeups, TryHackMe]
 tags: [tryhackme, media, command-injection, cron]
 image:
-  path: /assets/img/portadas/convert-my-video.png
+  path: /assets/img/portadas/convert-my-video-v2.png
   alt: "Portada del writeup de Convert my video"
+tipo: web
+cadena: ["command injection", "cron"]
 render_with_liquid: false
 ---
 

@@ -5,8 +5,10 @@ date: 2026-11-24 12:00:00 +0100
 categories: [Writeups, TryHackMe]
 tags: [tryhackme, fácil, file-upload]
 image:
-  path: /assets/img/portadas/speed-chatting.png
+  path: /assets/img/portadas/speed-chatting-v2.png
   alt: "Portada del writeup de Speed Chatting"
+tipo: subida
+cadena: ["file upload", "root"]
 render_with_liquid: false
 ---
 

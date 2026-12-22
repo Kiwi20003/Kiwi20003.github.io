@@ -5,8 +5,10 @@ date: 2026-11-14 12:00:00 +0100
 categories: [Writeups, DockerLabs]
 tags: [dockerlabs, fácil, ssh, base64]
 image:
-  path: /assets/img/portadas/extraviado.png
+  path: /assets/img/portadas/extraviado-v2.png
   alt: "Portada del writeup de Extraviado"
+tipo: servicios
+cadena: ["base64", "SSH", "root"]
 render_with_liquid: false
 ---
 

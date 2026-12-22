@@ -46,14 +46,29 @@ layout: default
   {% endfor %}
 {% endif %}
 
-<!-- Copia del layout del tema con un filtro por dificultad añadido -->
-<div class="filtro px-xl-1" role="group" aria-label="Filtrar por dificultad" hidden>
-  <span class="filtro-titulo" aria-hidden="true">Dificultad</span>
-  <button type="button" data-filtro="" aria-pressed="true">Todas <small>{{ site.posts.size }}</small></button>
-  <button type="button" data-filtro="muy-facil" aria-pressed="false">Muy fácil <small>{{ site.tags['muy-fácil'].size }}</small></button>
-  <button type="button" data-filtro="facil" aria-pressed="false">Fácil <small>{{ site.tags['fácil'].size }}</small></button>
-  <button type="button" data-filtro="media" aria-pressed="false">Media <small>{{ site.tags['media'].size }}</small></button>
-  <span class="visually-hidden" aria-live="polite" id="filtro-estado"></span>
+<!-- Copia del layout del tema con filtros y paginación en el navegador -->
+{% assign tipos = 'web:Web,subida:Subida de archivos,rce:LFI y RCE,servicios:Servicios,cripto:Criptografía' | split: ',' %}
+<div class="filtros px-xl-1" hidden>
+  <div class="filtro filtro-tipo" role="group" aria-label="Tipo de ataque" data-clave="tipo">
+    <button type="button" data-valor="" aria-pressed="true">Todo <small></small></button>
+    {% for par in tipos %}{% assign t = par | split: ':' %}
+    <button type="button" data-valor="{{ t[0] }}" aria-pressed="false"><i class="punto punto-{{ t[0] }}" aria-hidden="true"></i>{{ t[1] }} <small></small></button>
+    {% endfor %}
+  </div>
+  <div class="filtros-fila">
+    <div class="filtro" role="group" aria-label="Plataforma" data-clave="plataforma">
+      <button type="button" data-valor="" aria-pressed="true">Cualquier plataforma</button>
+      <button type="button" data-valor="tryhackme" aria-pressed="false">TryHackMe <small></small></button>
+      <button type="button" data-valor="dockerlabs" aria-pressed="false">DockerLabs <small></small></button>
+    </div>
+    <div class="filtro" role="group" aria-label="Dificultad" data-clave="dificultad">
+      <button type="button" data-valor="" aria-pressed="true">Cualquier dificultad</button>
+      <button type="button" data-valor="muy-facil" aria-pressed="false">Muy fácil <small></small></button>
+      <button type="button" data-valor="facil" aria-pressed="false">Fácil <small></small></button>
+      <button type="button" data-valor="media" aria-pressed="false">Media <small></small></button>
+    </div>
+  </div>
+  <p class="filtro-estado" aria-live="polite"></p>
 </div>
 
 <div id="post-list" class="flex-grow-1 px-xl-1">
@@ -63,7 +78,8 @@ layout: default
     {% elsif post.tags contains 'fácil' %}{% assign dificultad = 'facil' %}
     {% elsif post.tags contains 'media' %}{% assign dificultad = 'media' %}
     {% endif %}
-    <article class="card-wrapper card" data-dificultad="{{ dificultad }}">
+    {% assign plataforma = 'tryhackme' %}{% if post.categories contains 'DockerLabs' %}{% assign plataforma = 'dockerlabs' %}{% endif %}
+    <article class="card-wrapper card" data-dificultad="{{ dificultad }}" data-plataforma="{{ plataforma }}" data-tipo="{{ post.tipo }}">
       <a href="{{ post.url | relative_url }}" class="post-preview row g-0 flex-md-row-reverse">
         {% assign card_body_col = '12' %}
 
@@ -154,37 +170,119 @@ layout: default
   {% include post-paginator.html %}
 {% endif %}
 
+<div class="sin-resultados" hidden>
+  <p>No hay ningún writeup con esa combinación.</p>
+  <button type="button">Quitar filtros</button>
+</div>
+<nav class="paginas" aria-label="Páginas de writeups" hidden></nav>
+
 <script>
   (function () {
-    var barra = document.querySelector('.filtro');
-    var botones = barra.querySelectorAll('button');
-    var tarjetas = document.querySelectorAll('#post-list .card-wrapper');
-    var estado = document.getElementById('filtro-estado');
+    var POR_PAGINA = 12;
+    var caja = document.querySelector('.filtros');
+    var grupos = Array.from(caja.querySelectorAll('.filtro'));
+    var tarjetas = Array.from(document.querySelectorAll('#post-list .card-wrapper'));
+    var estado = caja.querySelector('.filtro-estado');
+    var nav = document.querySelector('.paginas');
+    var vacio = document.querySelector('.sin-resultados');
+    var sel = { tipo: '', plataforma: '', dificultad: '' };
+    var pagina = 1;
 
-    function filtrar(valor) {
-      var visibles = 0;
-      tarjetas.forEach(function (t) {
-        t.hidden = valor !== '' && t.dataset.dificultad !== valor;
-        if (!t.hidden) visibles++;
+    function cumple(t, filtros) {
+      return Object.keys(filtros).every(function (k) {
+        return !filtros[k] || t.dataset[k] === filtros[k];
       });
-      botones.forEach(function (b) {
-        b.setAttribute('aria-pressed', String(b.dataset.filtro === valor));
-      });
-      return visibles;
     }
 
-    var inicial = new URLSearchParams(location.search).get('dificultad') || '';
-    if (!barra.querySelector('[data-filtro="' + CSS.escape(inicial) + '"]')) inicial = '';
-    filtrar(inicial);
-    barra.hidden = false;
+    function leerUrl() {
+      var q = new URLSearchParams(location.search);
+      grupos.forEach(function (g) {
+        var k = g.dataset.clave;
+        var v = q.get(k) || '';
+        var existe = Array.from(g.querySelectorAll('button')).some(function (b) { return b.dataset.valor === v; });
+        sel[k] = existe ? v : '';
+      });
+      pagina = Math.max(1, parseInt(q.get('pagina'), 10) || 1);
+    }
 
-    botones.forEach(function (b) {
+    function guardarUrl(nueva) {
+      var q = new URLSearchParams();
+      Object.keys(sel).forEach(function (k) { if (sel[k]) q.set(k, sel[k]); });
+      if (pagina > 1) q.set('pagina', pagina);
+      var url = q.toString() ? '?' + q : location.pathname;
+      history[nueva ? 'pushState' : 'replaceState'](null, '', url);
+    }
+
+    function boton(texto, destino, etiqueta) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = texto;
+      b.disabled = destino === null;
+      if (etiqueta) b.setAttribute('aria-label', etiqueta);
+      if (destino === pagina) b.setAttribute('aria-current', 'page');
       b.addEventListener('click', function () {
-        var valor = b.dataset.filtro;
-        var n = filtrar(valor);
-        estado.textContent = n + ' writeups';
-        history.replaceState(null, '', valor ? '?dificultad=' + valor : location.pathname);
+        pagina = destino;
+        pintar();
+        guardarUrl(true);
+        caja.scrollIntoView({ block: 'start' });
+        var actual = nav.querySelector('[aria-current]');
+        if (actual) actual.focus({ preventScroll: true });
+      });
+      return b;
+    }
+
+    function pintar() {
+      var visibles = tarjetas.filter(function (t) { return cumple(t, sel); });
+      var total = Math.max(1, Math.ceil(visibles.length / POR_PAGINA));
+      pagina = Math.min(pagina, total);
+      var enPagina = visibles.slice((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA);
+      tarjetas.forEach(function (t) { t.hidden = enPagina.indexOf(t) === -1; });
+
+      grupos.forEach(function (g) {
+        var k = g.dataset.clave;
+        g.querySelectorAll('button').forEach(function (b) {
+          var activo = b.dataset.valor === sel[k];
+          var prueba = Object.assign({}, sel);
+          prueba[k] = b.dataset.valor;
+          var n = tarjetas.filter(function (t) { return cumple(t, prueba); }).length;
+          var cuenta = b.querySelector('small');
+          if (cuenta) cuenta.textContent = n;
+          b.setAttribute('aria-pressed', String(activo));
+          b.disabled = n === 0 && !activo;
+        });
+      });
+
+      estado.textContent = visibles.length === 1 ? '1 writeup' : visibles.length + ' writeups';
+      vacio.hidden = visibles.length > 0;
+      nav.textContent = '';
+      nav.hidden = total < 2;
+      if (total < 2) return;
+      nav.appendChild(boton('Anterior', pagina > 1 ? pagina - 1 : null));
+      for (var i = 1; i <= total; i++) nav.appendChild(boton(String(i), i, 'Página ' + i));
+      nav.appendChild(boton('Siguiente', pagina < total ? pagina + 1 : null));
+    }
+
+    grupos.forEach(function (g) {
+      g.addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b || b.disabled) return;
+        sel[g.dataset.clave] = b.dataset.valor;
+        pagina = 1;
+        pintar();
+        guardarUrl(false);
       });
     });
+
+    vacio.querySelector('button').addEventListener('click', function () {
+      sel = { tipo: '', plataforma: '', dificultad: '' };
+      pagina = 1;
+      pintar();
+      guardarUrl(false);
+    });
+
+    window.addEventListener('popstate', function () { leerUrl(); pintar(); });
+    leerUrl();
+    pintar();
+    caja.hidden = false;
   })();
 </script>

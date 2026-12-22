@@ -5,8 +5,10 @@ date: 2026-09-28 12:00:00 +0100
 categories: [Writeups, TryHackMe]
 tags: [tryhackme, fácil, web, api, lógica-de-negocio, burpsuite]
 image:
-  path: /assets/img/portadas/foolsmate.png
+  path: /assets/img/portadas/foolsmate-v2.png
   alt: "Portada del writeup de FoolsMate"
+tipo: web
+cadena: ["API", "lógica de negocio"]
 render_with_liquid: false
 ---
 

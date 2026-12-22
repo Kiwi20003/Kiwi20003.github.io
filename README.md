@@ -37,3 +37,13 @@ This work is published under [MIT][mit] License.
 [chirpy]: https://github.com/cotes2020/jekyll-theme-chirpy/
 [CD]: https://en.wikipedia.org/wiki/Continuous_deployment
 [mit]: https://github.com/cotes2020/chirpy-starter/blob/master/LICENSE
+
+## Portadas de los writeups
+
+Cada writeup lleva en su cabecera `tipo` (`web`, `subida`, `rce`, `servicios` o `cripto`) y `cadena` (hasta tres pasos). Para generar las portadas:
+
+```bash
+node tools/portadas.js
+```
+
+Necesita Node y Playwright. En la cabecera, `image.path` debe apuntar a `/assets/img/portadas/<nombre>-v2.png`.

@@ -5,8 +5,10 @@ date: 2026-09-29 12:00:00 +0100
 categories: [Writeups, DockerLabs]
 tags: [dockerlabs, muy-fácil, fuerza-bruta, ssh, sudo]
 image:
-  path: /assets/img/portadas/vacaciones.png
+  path: /assets/img/portadas/vacaciones-v2.png
   alt: "Portada del writeup de Vacaciones"
+tipo: servicios
+cadena: ["fuerza bruta SSH", "sudo"]
 render_with_liquid: false
 ---
 

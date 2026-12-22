@@ -5,8 +5,10 @@ date: 2026-09-28 12:00:00 +0100
 categories: [Writeups, TryHackMe]
 tags: [tryhackme, file-upload, sudo]
 image:
-  path: /assets/img/portadas/lazy-admin.png
+  path: /assets/img/portadas/lazy-admin-v2.png
   alt: "Portada del writeup de Lazy admin"
+tipo: subida
+cadena: ["file upload", "sudo"]
 render_with_liquid: false
 ---
 
