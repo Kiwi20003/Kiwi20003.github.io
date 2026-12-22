@@ -4,6 +4,9 @@ description: "Acceso inicial aprovechando la subida de la foto de perfil en una 
 date: 2026-11-24 12:00:00 +0100
 categories: [Writeups, TryHackMe]
 tags: [tryhackme, facil, file-upload]
+image:
+  path: /assets/img/portadas/speed-chatting.png
+  alt: "Portada del writeup de Speed Chatting"
 render_with_liquid: false
 ---
 

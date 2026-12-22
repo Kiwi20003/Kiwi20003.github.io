@@ -4,6 +4,9 @@ description: "Inyección de comandos en un conversor de vídeo y escalada a trav
 date: 2026-12-09 12:00:00 +0100
 categories: [Writeups, TryHackMe]
 tags: [tryhackme, media, command-injection, cron]
+image:
+  path: /assets/img/portadas/convert-my-video.png
+  alt: "Portada del writeup de Convert my video"
 render_with_liquid: false
 ---
 

@@ -4,6 +4,9 @@ description: "Explotación de Heartbleed (CVE-2014-0160) contra un servicio Open
 date: 2026-11-14 12:00:00 +0100
 categories: [Writeups, TryHackMe]
 tags: [tryhackme, facil, heartbleed, metasploit]
+image:
+  path: /assets/img/portadas/heartbleed.png
+  alt: "Portada del writeup de Heartbleed"
 render_with_liquid: false
 ---
 

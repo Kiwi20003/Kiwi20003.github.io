@@ -4,6 +4,9 @@ description: "Explotación de una versión vulnerable de Drupal y escalada de pr
 date: 2026-11-07 12:00:00 +0100
 categories: [Writeups, DockerLabs]
 tags: [dockerlabs, facil, drupal, rce, suid]
+image:
+  path: /assets/img/portadas/ejotapete.png
+  alt: "Portada del writeup de Ejotapete"
 render_with_liquid: false
 ---
 

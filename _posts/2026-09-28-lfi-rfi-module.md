@@ -4,6 +4,9 @@ description: "Laboratorios de LFI y RFI: path traversal, null bytes, validación
 date: 2026-09-28 12:00:00 +0100
 categories: [Writeups, TryHackMe]
 tags: [tryhackme, lfi, rfi, rce]
+image:
+  path: /assets/img/portadas/lfi-rfi-module.png
+  alt: "Portada del writeup de LFI RFI module"
 render_with_liquid: false
 ---
 

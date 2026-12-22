@@ -4,6 +4,9 @@ description: "LFI en una API Flask para obtener el PIN de la consola Werkzeug, y
 date: 2026-12-11 12:00:00 +0100
 categories: [Writeups, TryHackMe]
 tags: [tryhackme, facil, api, lfi, fuzzing, rce]
+image:
+  path: /assets/img/portadas/bookstore.png
+  alt: "Portada del writeup de BookStore"
 render_with_liquid: false
 ---
 
