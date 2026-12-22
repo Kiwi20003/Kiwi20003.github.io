@@ -5,8 +5,10 @@ date: 2026-10-01 12:00:00 +0100
 categories: [Writeups, DockerLabs]
 tags: [dockerlabs, fácil, fuzzing, rce, suid]
 image:
-  path: /assets/img/portadas/walkingdead.png
+  path: /assets/img/portadas/walkingdead-v2.png
   alt: "Portada del writeup de WalkingDead"
+tipo: rce
+cadena: ["fuzzing", "RCE", "SUID"]
 render_with_liquid: false
 ---
 

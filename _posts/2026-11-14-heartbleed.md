@@ -5,8 +5,10 @@ date: 2026-11-14 12:00:00 +0100
 categories: [Writeups, TryHackMe]
 tags: [tryhackme, fácil, heartbleed, metasploit]
 image:
-  path: /assets/img/portadas/heartbleed.png
+  path: /assets/img/portadas/heartbleed-v2.png
   alt: "Portada del writeup de Heartbleed"
+tipo: cripto
+cadena: ["OpenSSL", "Heartbleed"]
 render_with_liquid: false
 ---
 

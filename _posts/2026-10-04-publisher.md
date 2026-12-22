@@ -5,8 +5,10 @@ date: 2026-10-04 12:00:00 +0100
 categories: [Writeups, TryHackMe]
 tags: [tryhackme, fácil, rce, suid]
 image:
-  path: /assets/img/portadas/publisher.png
+  path: /assets/img/portadas/publisher-v2.png
   alt: "Portada del writeup de Publisher"
+tipo: rce
+cadena: ["RCE", "clave SSH", "SUID"]
 render_with_liquid: false
 ---
 

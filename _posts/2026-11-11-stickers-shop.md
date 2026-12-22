@@ -5,8 +5,10 @@ date: 2026-11-11 12:00:00 +0100
 categories: [Writeups, TryHackMe]
 tags: [tryhackme, fácil, xss]
 image:
-  path: /assets/img/portadas/stickers-shop.png
+  path: /assets/img/portadas/stickers-shop-v2.png
   alt: "Portada del writeup de Stickers Shop"
+tipo: web
+cadena: ["blind XSS", "flag"]
 render_with_liquid: false
 ---
 
