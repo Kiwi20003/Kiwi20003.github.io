@@ -8,6 +8,7 @@ const TIPOS = {
   subida: { nombre: 'Subida de archivos', color: '#c2500f', icono: '<path d="M12 16V4M6.5 9.5 12 4l5.5 5.5M4 15v5h16v-5"/>' },
   rce: { nombre: 'LFI y RCE', color: '#b3204d', icono: '<path d="m4 6 6 6-6 6M13 19h8"/>' },
   servicios: { nombre: 'Servicios', color: '#0b7a63', icono: '<path d="M4 4h16v6H4zM4 14h16v6H4zM7.5 7h.01M7.5 17h.01"/>' },
+  articulo: { nombre: 'Artículo', color: '#3f6212', icono: '<path d="M12 6C10 4.500 7 4 3 4v15c4 0 7 .500 9 2 2-1.500 5-2 9-2V4c-4 0-7 .500-9 2zM12 6v15"/>' },
   cripto: { nombre: 'Criptografía', color: '#6d33c4', icono: '<path d="M6 11h12v10H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11M12 15v2.5"/>' },
 };
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -26,7 +27,8 @@ const flecha = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stro
     if (!tipo) throw new Error('Tipo desconocido en ' + fichero);
     const titulo = JSON.parse(campo('title'));
     const pasos = JSON.parse(campo('cadena')).slice(0, 3);
-    const plataforma = campo('categories').includes('DockerLabs') ? 'DockerLabs' : 'TryHackMe';
+    const plataforma = campo('tipo') === 'articulo' ? campo('categories').replace(/[[\]]/g, '').split(', ')[1] || ''
+      : campo('categories').includes('DockerLabs') ? 'DockerLabs' : 'TryHackMe';
     const etiquetas = campo('tags').replace(/[[\]]/g, '').split(', ');
     const nivel = ['muy-fácil', 'fácil', 'media'].findIndex((n) => etiquetas.includes(n));
     const barras = nivel < 0 ? '' : `<span style="display:flex;align-items:flex-end;gap:7px">${[18, 28, 38]

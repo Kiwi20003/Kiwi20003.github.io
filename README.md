@@ -47,3 +47,7 @@ node tools/portadas.js
 ```
 
 Necesita Node y Playwright. En la cabecera, `image.path` debe apuntar a `/assets/img/portadas/<nombre>-v2.png`.
+
+## Artículos
+
+Un artículo es un archivo en `_posts/` con `categories: [Artículos, <tema>]` y `tipo: articulo`. Sale en la pestaña Artículos y no en el inicio.
