@@ -73,6 +73,7 @@ layout: default
 
 <div id="post-list" class="flex-grow-1 px-xl-1">
   {% for post in posts %}
+    {% if post.categories contains 'Artículos' %}{% continue %}{% endif %}
     {% assign dificultad = '' %}
     {% if post.tags contains 'muy-fácil' %}{% assign dificultad = 'muy-facil' %}
     {% elsif post.tags contains 'fácil' %}{% assign dificultad = 'facil' %}
