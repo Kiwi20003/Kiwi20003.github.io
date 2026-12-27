@@ -3,13 +3,15 @@ title: "Convert my video"
 description: "Inyección de comandos en un conversor de vídeo y escalada a través de un script programado."
 date: 2026-12-09 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme, media, command-injection, cron]
+tags: [command-injection, cron]
 image:
-  path: /assets/img/portadas/convert-my-video-v2.png
+  path: /assets/img/portadas/convert-my-video-v3.png
   alt: "Portada del writeup de Convert my video"
 tipo: web
 cadena: ["command injection", "cron"]
 render_with_liquid: false
+dificultad: Media
+maquina: https://tryhackme.com/room/convertmyvideo
 ---
 
 ## Resumen

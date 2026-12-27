@@ -3,13 +3,14 @@ title: "WalkingDead"
 description: "Una ruta oculta en el código fuente da ejecución remota de comandos; escalada mediante SUID."
 date: 2026-10-01 12:00:00 +0100
 categories: [Writeups, DockerLabs]
-tags: [dockerlabs, fácil, fuzzing, rce, suid]
+tags: [fuzzing, rce, suid]
 image:
-  path: /assets/img/portadas/walkingdead-v2.png
+  path: /assets/img/portadas/walkingdead-v3.png
   alt: "Portada del writeup de WalkingDead"
 tipo: rce
 cadena: ["fuzzing", "RCE", "SUID"]
 render_with_liquid: false
+dificultad: Fácil
 ---
 
 ## Enumeración

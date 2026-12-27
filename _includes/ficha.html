@@ -1,0 +1,26 @@
+<!-- Cabecera de color de cada post: tipo, título, cadena de ataque, plataforma, dificultad y enlace a la máquina -->
+{% assign tipo = site.data.tipos[page.tipo] %}
+<div class="ficha" style="--tipo: {{ tipo.color | default: '#3f6212' }}">
+  <p class="ficha-tipo">
+    <svg viewBox="0 0 24 24" aria-hidden="true">{{ tipo.icono }}</svg>
+    {{ tipo.nombre }}
+  </p>
+  <h1 data-toc-skip>{{ page.title }}</h1>
+  {% if page.description %}
+    <p class="ficha-desc">{{ page.description }}</p>
+  {% endif %}
+  {% if page.cadena %}
+    <ol class="ficha-cadena" aria-label="Cadena de ataque">
+      {% for paso in page.cadena %}<li>{{ paso }}</li>{% endfor %}
+    </ol>
+  {% endif %}
+  <div class="ficha-datos">
+    <span>{{ page.categories | last }}</span>
+    {% if page.dificultad %}
+      <span class="nivel nivel-{{ page.dificultad | slugify: 'latin' }}"><i></i><i></i><i></i> {{ page.dificultad }}</span>
+    {% endif %}
+    {% if page.maquina %}
+      <a href="{{ page.maquina }}" target="_blank" rel="noopener">Ir a la máquina ↗</a>
+    {% endif %}
+  </div>
+</div>

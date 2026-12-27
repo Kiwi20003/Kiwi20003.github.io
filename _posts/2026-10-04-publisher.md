@@ -3,13 +3,15 @@ title: "Publisher"
 description: "RCE ciego para el acceso inicial, clave SSH expuesta y escalada a root con un SUID."
 date: 2026-10-04 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme, fácil, rce, suid]
+tags: [rce, suid]
 image:
-  path: /assets/img/portadas/publisher-v2.png
+  path: /assets/img/portadas/publisher-v3.png
   alt: "Portada del writeup de Publisher"
 tipo: rce
 cadena: ["RCE", "clave SSH", "SUID"]
 render_with_liquid: false
+dificultad: Fácil
+maquina: https://tryhackme.com/room/publisher
 ---
 
 ## Resumen 

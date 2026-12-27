@@ -3,13 +3,15 @@ title: "TryHeartMe"
 description: "Vulnerabilidad en JWT para comprar un producto oculto en una tienda web."
 date: 2026-09-28 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme, fácil, web, jwt]
+tags: [web, jwt]
 image:
-  path: /assets/img/portadas/tryheartme-v2.png
+  path: /assets/img/portadas/tryheartme-v3.png
   alt: "Portada del writeup de TryHeartMe"
 tipo: cripto
 cadena: ["JWT sin firma", "admin"]
 render_with_liquid: false
+dificultad: Fácil
+maquina: https://tryhackme.com/room/lafb2026e5
 ---
 
 ### Resumen
