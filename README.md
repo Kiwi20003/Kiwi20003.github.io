@@ -35,7 +35,7 @@ maquina: https://tryhackme.com/room/nombre # opcional
 ---
 ```
 
-Después se generan las portadas (necesita Node y Playwright):
+Las tarjetas del inicio salen de esa cabecera. La portada es la imagen que se ve al compartir el enlace, y se genera así (necesita Node y Playwright):
 
 ```bash
 node tools/portadas.js

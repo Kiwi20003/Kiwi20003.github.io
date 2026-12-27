@@ -111,74 +111,115 @@ body:has(#post-list) {
 #post-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-  gap: 1.5rem;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
 
-  .card-wrapper.card {
-    margin: 0;
-    overflow: hidden;
-    border: 1px solid var(--borde);
+.tarjeta {
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: 1rem;
+  background: var(--card-bg);
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    border-color: #84cc16;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  > a,
+  > a:hover {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.1rem 1.25rem 0;
+    color: var(--text-color);
+    text-decoration: none;
+  }
+
+  > a:focus-visible {
     border-radius: 1rem;
-    background: var(--card-bg);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    outline: 2px solid var(--link-color);
+    outline-offset: -3px;
+  }
 
-    &:hover {
-      transform: translateY(-4px);
-      border-color: #84cc16;
-      box-shadow: 0 14px 32px rgba(77, 124, 15, 0.22);
-    }
+  h2 {
+    margin: 0.65rem 0 0.3rem;
+    color: var(--heading-color);
+    font-family: inherit;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
 
-    .post-preview {
-      flex-direction: column !important;
-      flex-wrap: nowrap;
-      height: 100%;
-    }
+  p {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0 0 0.8rem;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+}
 
-    .col-md-5,
-    .col-md-7 {
-      width: 100%;
-    }
+.tarjeta-tipo {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+  font-weight: 600;
 
-    .col-md-7 {
-      flex: 1 0 auto;
-      display: flex;
-      flex-direction: column;
-    }
+  svg {
+    width: 1.9rem;
+    height: 1.9rem;
+    padding: 0.35rem;
+    border-radius: 0.5rem;
+    background: var(--tipo);
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
 
-    .preview-img {
-      height: auto;
-      border-radius: 0;
+.tarjeta-cadena {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: auto 0 0.9rem;
+  padding: 0;
+  list-style: none;
 
-      img {
-        border-radius: 0;
-      }
-    }
+  li {
+    padding: 0.12rem 0.6rem;
+    border-radius: 0.4rem;
+    background: color-mix(in srgb, var(--tipo) 38%, var(--card-bg));
+    color: var(--heading-color);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+}
 
-    .card-body {
-      flex: 1;
-      padding: 1rem 1.25rem 1.1rem;
+.tarjeta-datos {
+  display: flex;
+  align-items: baseline;
+  line-height: 2.5rem;
+  gap: 1.1rem;
+  margin: 0 -1.25rem;
+  padding: 0.1rem 1.25rem;
+  border-top: 1px solid var(--borde);
+  font-size: 0.9rem;
+}
 
-      .card-text.content p {
-        display: -webkit-box;
-        overflow: hidden;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 3;
-        white-space: normal;
-      }
+.tarjeta-minutos {
+  margin-left: auto;
 
-      .categories,
-      .fa-folder-open {
-        display: none;
-      }
-    }
-
-    /* La portada ya lleva el título: se deja solo para lectores de pantalla */
-    .post-preview:has(.preview-img) .card-title {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
+  em {
+    font-style: normal;
   }
 }
 
@@ -553,18 +594,6 @@ article .content > h2 {
   color: var(--text-muted-color);
 }
 
-#post-list {
-  margin-top: 1rem;
-
-  .card-wrapper[hidden] {
-    display: none;
-  }
-
-  .card-wrapper:hover {
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
-  }
-}
-
 .sin-resultados {
   padding: 3rem 1rem;
   text-align: center;
@@ -626,15 +655,5 @@ article .content > h2 {
   .ficha-datos {
     margin-inline: -1.25rem;
     padding-inline: 1.25rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #post-list .card-wrapper.card {
-    transition: none;
-
-    &:hover {
-      transform: none;
-    }
   }
 }
