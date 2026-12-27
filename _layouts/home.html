@@ -46,123 +46,57 @@ layout: default
   {% endfor %}
 {% endif %}
 
-<!-- Copia del layout del tema con filtros y paginación en el navegador -->
-{% assign tipos = 'web:Web,subida:Subida de archivos,rce:LFI y RCE,servicios:Servicios,cripto:Criptografía' | split: ',' %}
+<!-- Copia del layout del tema con presentación, filtros y paginación en el navegador -->
+{% assign articulo = site.categories['Artículos'] | first %}
+<div class="portada px-xl-1">
+  <section class="presentacion">
+    <h1>Aprendo hacking ético y lo dejo todo por escrito</h1>
+    <p>Writeups de máquinas de TryHackMe y DockerLabs paso a paso, artículos sobre las técnicas que uso y mis scripts en Bash y Python.</p>
+    <p class="presentacion-enlaces">
+      <a class="principal" href="https://github.com/{{ site.github.username }}">GitHub</a>
+      {% if site.tryhackme.username %}
+        <a href="https://tryhackme.com/p/{{ site.tryhackme.username }}">TryHackMe</a>
+      {% endif %}
+      <a href="{{ '/proyectos/' | relative_url }}">Mis proyectos</a>
+    </p>
+  </section>
+  {% if articulo %}
+    <a class="ultimo-articulo" href="{{ articulo.url | relative_url }}">
+      <span>Último artículo</span>
+      <strong>{{ articulo.title }}</strong>
+      <span class="ultimo-desc">{{ articulo.description }}</span>
+    </a>
+  {% endif %}
+</div>
+
+{% assign tipos = 'web,subida,rce,servicios,cripto' | split: ',' %}
 <div class="filtros px-xl-1" hidden>
-  <div class="filtro filtro-tipo" role="group" aria-label="Tipo de ataque" data-clave="tipo">
+  <div class="filtro" role="group" aria-label="Tipo de ataque">
     <button type="button" data-valor="" aria-pressed="true">Todo <small></small></button>
-    {% for par in tipos %}{% assign t = par | split: ':' %}
-    <button type="button" data-valor="{{ t[0] }}" aria-pressed="false"><i class="punto punto-{{ t[0] }}" aria-hidden="true"></i>{{ t[1] }} <small></small></button>
+    {% for t in tipos %}
+      <button type="button" data-valor="{{ t }}" aria-pressed="false"><i class="punto" style="background: {{ site.data.tipos[t].color }}" aria-hidden="true"></i>{{ site.data.tipos[t].nombre }} <small></small></button>
     {% endfor %}
   </div>
   <div class="filtros-fila">
-    <div class="filtro" role="group" aria-label="Plataforma" data-clave="plataforma">
-      <button type="button" data-valor="" aria-pressed="true">Cualquier plataforma</button>
-      <button type="button" data-valor="tryhackme" aria-pressed="false">TryHackMe <small></small></button>
-      <button type="button" data-valor="dockerlabs" aria-pressed="false">DockerLabs <small></small></button>
-    </div>
-    <div class="filtro" role="group" aria-label="Dificultad" data-clave="dificultad">
-      <button type="button" data-valor="" aria-pressed="true">Cualquier dificultad</button>
-      <button type="button" data-valor="muy-facil" aria-pressed="false">Muy fácil <small></small></button>
-      <button type="button" data-valor="facil" aria-pressed="false">Fácil <small></small></button>
-      <button type="button" data-valor="media" aria-pressed="false">Media <small></small></button>
-    </div>
+    <select data-clave="plataforma" aria-label="Plataforma">
+      <option value="">Plataforma</option>
+      <option value="tryhackme">TryHackMe</option>
+      <option value="dockerlabs">DockerLabs</option>
+    </select>
+    <select data-clave="dificultad" aria-label="Dificultad">
+      <option value="">Dificultad</option>
+      <option value="muy-facil">Muy fácil</option>
+      <option value="facil">Fácil</option>
+      <option value="media">Media</option>
+    </select>
+    <p class="filtro-estado" aria-live="polite"></p>
   </div>
-  <p class="filtro-estado" aria-live="polite"></p>
 </div>
 
 <div id="post-list" class="flex-grow-1 px-xl-1">
   {% for post in posts %}
     {% if post.categories contains 'Artículos' %}{% continue %}{% endif %}
-    {% assign dificultad = '' %}
-    {% if post.tags contains 'muy-fácil' %}{% assign dificultad = 'muy-facil' %}
-    {% elsif post.tags contains 'fácil' %}{% assign dificultad = 'facil' %}
-    {% elsif post.tags contains 'media' %}{% assign dificultad = 'media' %}
-    {% endif %}
-    {% assign plataforma = 'tryhackme' %}{% if post.categories contains 'DockerLabs' %}{% assign plataforma = 'dockerlabs' %}{% endif %}
-    <article class="card-wrapper card" data-dificultad="{{ dificultad }}" data-plataforma="{{ plataforma }}" data-tipo="{{ post.tipo }}">
-      <a href="{{ post.url | relative_url }}" class="post-preview row g-0 flex-md-row-reverse">
-        {% assign card_body_col = '12' %}
-
-        {% if post.image %}
-          {% assign src = post.image.path | default: post.image %}
-
-          {% if post.media_subpath %}
-            {% unless src contains '://' %}
-              {% assign src = post.media_subpath
-                | append: '/'
-                | append: src
-                | replace: '///', '/'
-                | replace: '//', '/'
-              %}
-            {% endunless %}
-          {% endif %}
-
-          {% if post.image.lqip %}
-            {% assign lqip = post.image.lqip %}
-
-            {% if post.media_subpath %}
-              {% unless lqip contains 'data:' %}
-                {% assign lqip = post.media_subpath
-                  | append: '/'
-                  | append: lqip
-                  | replace: '///', '/'
-                  | replace: '//', '/'
-                %}
-              {% endunless %}
-            {% endif %}
-
-            {% assign lqip_attr = 'lqip="' | append: lqip | append: '"' %}
-          {% endif %}
-
-          {% assign alt = post.image.alt | xml_escape | default: 'Preview Image' %}
-
-          <div class="col-md-5">
-            <img src="{{ src }}" alt="{{ alt }}" {{ lqip_attr }}>
-          </div>
-
-          {% assign card_body_col = '7' %}
-        {% endif %}
-
-        <div class="col-md-{{ card_body_col }}">
-          <div class="card-body d-flex flex-column">
-            <h1 class="card-title my-2 mt-md-0">{{ post.title }}</h1>
-
-            <div class="card-text content mt-0 mb-3">
-              <p>{% include post-summary.html %}</p>
-            </div>
-
-            <div class="post-meta flex-grow-1 d-flex align-items-end">
-              <div class="me-auto">
-                <!-- posted date -->
-                <i class="far fa-calendar fa-fw me-1"></i>
-                {% include datetime.html date=post.date lang=lang %}
-
-                <!-- categories -->
-                {% if post.categories.size > 0 %}
-                  <i class="far fa-folder-open fa-fw me-1"></i>
-                  <span class="categories">
-                    {% for category in post.categories %}
-                      {{ category }}
-                      {%- unless forloop.last -%},{%- endunless -%}
-                    {% endfor %}
-                  </span>
-                {% endif %}
-              </div>
-
-              {% if post.pin %}
-                <div class="pin ms-1">
-                  <i class="fas fa-thumbtack fa-fw"></i>
-                  <span>{{ site.data.locales[lang].post.pin_prompt }}</span>
-                </div>
-              {% endif %}
-            </div>
-            <!-- .post-meta -->
-          </div>
-          <!-- .card-body -->
-        </div>
-      </a>
-    </article>
+    {% include tarjeta.html post=post lang=lang %}
   {% endfor %}
 </div>
 <!-- #post-list -->
@@ -181,8 +115,12 @@ layout: default
   (function () {
     var POR_PAGINA = 12;
     var caja = document.querySelector('.filtros');
-    var grupos = Array.from(caja.querySelectorAll('.filtro'));
-    var tarjetas = Array.from(document.querySelectorAll('#post-list .card-wrapper'));
+    var tipos = Array.from(caja.querySelectorAll('.filtro button'));
+    var listas = Array.from(caja.querySelectorAll('select'));
+    listas.forEach(function (l) {
+      Array.from(l.options).forEach(function (o) { o.dataset.nombre = o.textContent; });
+    });
+    var tarjetas = Array.from(document.querySelectorAll('#post-list .tarjeta'));
     var estado = caja.querySelector('.filtro-estado');
     var nav = document.querySelector('.paginas');
     var vacio = document.querySelector('.sin-resultados');
@@ -197,11 +135,13 @@ layout: default
 
     function leerUrl() {
       var q = new URLSearchParams(location.search);
-      grupos.forEach(function (g) {
-        var k = g.dataset.clave;
+      var valores = { tipo: tipos.map(function (b) { return b.dataset.valor; }) };
+      listas.forEach(function (l) {
+        valores[l.dataset.clave] = Array.from(l.options).map(function (o) { return o.value; });
+      });
+      Object.keys(sel).forEach(function (k) {
         var v = q.get(k) || '';
-        var existe = Array.from(g.querySelectorAll('button')).some(function (b) { return b.dataset.valor === v; });
-        sel[k] = existe ? v : '';
+        sel[k] = valores[k].indexOf(v) === -1 ? '' : v;
       });
       pagina = Math.max(1, parseInt(q.get('pagina'), 10) || 1);
     }
@@ -232,6 +172,12 @@ layout: default
       return b;
     }
 
+    function cuantos(clave, valor) {
+      var prueba = Object.assign({}, sel);
+      prueba[clave] = valor;
+      return tarjetas.filter(function (t) { return cumple(t, prueba); }).length;
+    }
+
     function pintar() {
       var visibles = tarjetas.filter(function (t) { return cumple(t, sel); });
       var total = Math.max(1, Math.ceil(visibles.length / POR_PAGINA));
@@ -239,18 +185,22 @@ layout: default
       var enPagina = visibles.slice((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA);
       tarjetas.forEach(function (t) { t.hidden = enPagina.indexOf(t) === -1; });
 
-      grupos.forEach(function (g) {
-        var k = g.dataset.clave;
-        g.querySelectorAll('button').forEach(function (b) {
-          var activo = b.dataset.valor === sel[k];
-          var prueba = Object.assign({}, sel);
-          prueba[k] = b.dataset.valor;
-          var n = tarjetas.filter(function (t) { return cumple(t, prueba); }).length;
-          var cuenta = b.querySelector('small');
-          if (cuenta) cuenta.textContent = n;
-          b.setAttribute('aria-pressed', String(activo));
-          b.disabled = n === 0 && !activo;
+      tipos.forEach(function (b) {
+        var activo = b.dataset.valor === sel.tipo;
+        var n = cuantos('tipo', b.dataset.valor);
+        b.querySelector('small').textContent = n;
+        b.setAttribute('aria-pressed', String(activo));
+        b.disabled = n === 0 && !activo;
+      });
+      listas.forEach(function (l) {
+        var k = l.dataset.clave;
+        Array.from(l.options).forEach(function (o) {
+          var n = cuantos(k, o.value);
+          o.textContent = o.value ? o.dataset.nombre + ' (' + n + ')' : o.dataset.nombre;
+          o.disabled = n === 0 && o.value !== sel[k] && o.value !== '';
         });
+        l.value = sel[k];
+        l.classList.toggle('activo', sel[k] !== '');
       });
 
       estado.textContent = visibles.length === 1 ? '1 writeup' : visibles.length + ' writeups';
@@ -263,15 +213,18 @@ layout: default
       nav.appendChild(boton('Siguiente', pagina < total ? pagina + 1 : null));
     }
 
-    grupos.forEach(function (g) {
-      g.addEventListener('click', function (e) {
-        var b = e.target.closest('button');
-        if (!b || b.disabled) return;
-        sel[g.dataset.clave] = b.dataset.valor;
-        pagina = 1;
-        pintar();
-        guardarUrl(false);
-      });
+    function elegir(clave, valor) {
+      sel[clave] = valor;
+      pagina = 1;
+      pintar();
+      guardarUrl(false);
+    }
+
+    tipos.forEach(function (b) {
+      b.addEventListener('click', function () { elegir('tipo', b.dataset.valor); });
+    });
+    listas.forEach(function (l) {
+      l.addEventListener('change', function () { elegir(l.dataset.clave, l.value); });
     });
 
     vacio.querySelector('button').addEventListener('click', function () {

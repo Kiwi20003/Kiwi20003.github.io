@@ -1,53 +1,60 @@
-# Chirpy Starter
+# kiwi20003.github.io
 
-[![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy)][gem]&nbsp;
-[![GitHub license](https://img.shields.io/github/license/cotes2020/chirpy-starter.svg?color=blue)][mit]
+Mi blog de ciberseguridad: writeups de máquinas de TryHackMe y DockerLabs, artículos sobre técnicas y proyectos propios.
 
-A minimal, ready-to-use template for creating a blog with the [**Chirpy**][chirpy] Jekyll theme. Get up and running in minutes with all critical files pre-configured.
+**Web:** <https://kiwi20003.github.io>
 
-## Why This Starter Exists
+Está hecho con [Jekyll](https://jekyllrb.com) y el tema [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy). Al subir cambios a `main` se publica solo.
 
-When installing Chirpy through [RubyGems.org][gem], Jekyll can only read a subset of theme files (`_data`, `_layouts`, `_includes`, `_sass`, `assets`) and limited `_config.yml` options from the gem. As a result, users cannot enjoy the full out-of-the-box experience that Chirpy offers.
+## Verlo en local
 
-To unlock all features, the following files must be present in your Jekyll site:
-
-```shell
-.
-├── _config.yml
-├── _plugins
-├── _tabs
-└── index.html
+```bash
+bundle install
+bundle exec jekyll serve
 ```
 
-This starter bundles those files from the latest **Chirpy** release along with a [CD][CD] workflow, so you can start writing immediately.
+## Añadir un writeup
 
-## Usage
+Un writeup es un archivo `_posts/AAAA-MM-DD-nombre.md` con esta cabecera:
 
-Check out the [theme's docs](https://github.com/cotes2020/jekyll-theme-chirpy/wiki).
+```yaml
+---
+title: "Nombre"
+description: "Una frase con lo que se hace."
+date: 2026-12-26 12:00:00 +0100
+categories: [Writeups, TryHackMe] # o DockerLabs
+tags: [xss, sql-injection] # solo técnicas
+image:
+  path: /assets/img/portadas/nombre-v3.png
+  alt: "Portada del writeup de Nombre"
+tipo: web # web, subida, rce, servicios o cripto
+cadena: ["XSS", "SQLi", "Docker"] # hasta tres pasos
+render_with_liquid: false
+dificultad: Media # Muy fácil, Fácil o Media
+maquina: https://tryhackme.com/room/nombre # opcional
+---
+```
 
-## Contributing
-
-This repository is automatically updated with new releases from the theme repository. If you encounter any issues or want to contribute to its improvement, please visit the [theme repository][chirpy] to provide feedback.
-
-## License
-
-This work is published under [MIT][mit] License.
-
-[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
-[chirpy]: https://github.com/cotes2020/jekyll-theme-chirpy/
-[CD]: https://en.wikipedia.org/wiki/Continuous_deployment
-[mit]: https://github.com/cotes2020/chirpy-starter/blob/master/LICENSE
-
-## Portadas de los writeups
-
-Cada writeup lleva en su cabecera `tipo` (`web`, `subida`, `rce`, `servicios` o `cripto`) y `cadena` (hasta tres pasos). Para generar las portadas:
+Las tarjetas del inicio salen de esa cabecera. La portada es la imagen que se ve al compartir el enlace, y se genera así (necesita Node y Playwright):
 
 ```bash
 node tools/portadas.js
 ```
 
-Necesita Node y Playwright. En la cabecera, `image.path` debe apuntar a `/assets/img/portadas/<nombre>-v2.png`.
+Los nombres, colores e iconos de cada tipo están en `_data/tipos.yml`.
 
-## Artículos
+## Añadir un artículo
 
-Un artículo es un archivo en `_posts/` con `categories: [Artículos, <tema>]` y `tipo: articulo`. Sale en la pestaña Artículos y no en el inicio.
+Igual que un writeup, pero con `categories: [Artículos, <tema>]` y `tipo: articulo`, sin `dificultad`. Sale en la pestaña Artículos y el más reciente también en el inicio.
+
+## Añadir un proyecto
+
+Se añade una entrada en `_data/proyectos.yml`.
+
+## Cambios que no son de contenido
+
+La fecha de «Actualizado» sale del último commit de cada post. Si un cambio no toca el texto (etiquetas, portadas...), pon `[sin-fecha]` en el mensaje del commit y no contará.
+
+## Licencia
+
+El código parte de [chirpy-starter](https://github.com/cotes2020/chirpy-starter), con licencia [MIT](LICENSE).

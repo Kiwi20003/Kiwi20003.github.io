@@ -3,13 +3,15 @@ title: "BookStore"
 description: "LFI en una API Flask para obtener el PIN de la consola Werkzeug, y escalada de privilegios."
 date: 2026-12-11 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme, fácil, api, lfi, fuzzing, rce]
+tags: [api, lfi, fuzzing, rce]
 image:
-  path: /assets/img/portadas/bookstore-v2.png
+  path: /assets/img/portadas/bookstore-v3.png
   alt: "Portada del writeup de BookStore"
 tipo: rce
 cadena: ["LFI", "PIN Werkzeug", "RCE"]
 render_with_liquid: false
+dificultad: Fácil
+maquina: https://tryhackme.com/room/bookstoreoc
 ---
 
 ## Resumen

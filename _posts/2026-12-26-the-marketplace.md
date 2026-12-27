@@ -3,13 +3,15 @@ title: "The Marketplace"
 description: "XSS para robar la cookie de un administrador, SQL injection, tar wildcard injection y escalada a root con Docker."
 date: 2026-12-26 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme, media, xss, sql-injection, docker]
+tags: [xss, sql-injection, docker]
 image:
-  path: /assets/img/portadas/the-marketplace-v2.png
+  path: /assets/img/portadas/the-marketplace-v3.png
   alt: "Portada del writeup de The Marketplace"
 tipo: web
 cadena: ["XSS", "SQLi", "Docker"]
 render_with_liquid: false
+dificultad: Media
+maquina: https://tryhackme.com/room/marketplace
 ---
 
 ## Resumen

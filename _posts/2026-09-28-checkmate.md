@@ -3,13 +3,15 @@ title: "Checkmate"
 description: "Auditoría de contraseñas por niveles: Hydra, diccionarios personalizados con datos OSINT y hashcat."
 date: 2026-09-28 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme, fácil, fuerza-bruta, hydra, hashcat, diccionarios]
+tags: [fuerza-bruta, hydra, hashcat, diccionarios]
 image:
-  path: /assets/img/portadas/checkmate-v2.png
+  path: /assets/img/portadas/checkmate-v3.png
   alt: "Portada del writeup de Checkmate"
 tipo: servicios
 cadena: ["fuerza bruta", "diccionarios", "hashcat"]
 render_with_liquid: false
+dificultad: Fácil
+maquina: https://tryhackme.com/room/checkmate
 ---
 
 ## Resumen

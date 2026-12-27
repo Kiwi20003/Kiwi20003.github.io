@@ -3,13 +3,15 @@ title: "Stickers Shop"
 description: "Blind XSS en un formulario de feedback para leer un archivo interno del servidor."
 date: 2026-11-11 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme, fácil, xss]
+tags: [xss]
 image:
-  path: /assets/img/portadas/stickers-shop-v2.png
+  path: /assets/img/portadas/stickers-shop-v3.png
   alt: "Portada del writeup de Stickers Shop"
 tipo: web
 cadena: ["blind XSS", "flag"]
 render_with_liquid: false
+dificultad: Fácil
+maquina: https://tryhackme.com/room/thestickershop
 ---
 
 ## Resumen

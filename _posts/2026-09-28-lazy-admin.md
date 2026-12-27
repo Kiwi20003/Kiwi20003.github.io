@@ -3,13 +3,15 @@ title: "Lazy admin"
 description: "De la enumeración web a un panel de administración, subida de revshell y escalada abusando de sudo."
 date: 2026-09-28 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme, file-upload, sudo]
+tags: [file-upload, sudo]
 image:
-  path: /assets/img/portadas/lazy-admin-v2.png
+  path: /assets/img/portadas/lazy-admin-v3.png
   alt: "Portada del writeup de Lazy admin"
 tipo: subida
 cadena: ["file upload", "sudo"]
 render_with_liquid: false
+dificultad: Fácil
+maquina: https://tryhackme.com/room/lazyadmin
 ---
 
 ## 1. Enumeración

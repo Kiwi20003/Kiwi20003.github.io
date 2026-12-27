@@ -3,13 +3,15 @@ title: "LFI RFI module"
 description: "Laboratorios de LFI y RFI: path traversal, null bytes, validación de entrada y RCE."
 date: 2026-09-28 12:00:00 +0100
 categories: [Writeups, TryHackMe]
-tags: [tryhackme, lfi, rfi, rce]
+tags: [lfi, rfi, rce]
 image:
-  path: /assets/img/portadas/lfi-rfi-module-v2.png
+  path: /assets/img/portadas/lfi-rfi-module-v3.png
   alt: "Portada del writeup de LFI RFI module"
 tipo: rce
 cadena: ["LFI", "RFI", "RCE"]
 render_with_liquid: false
+dificultad: Media
+maquina: https://tryhackme.com/room/fileinc
 ---
 
 **Author:** Kiwi20003  

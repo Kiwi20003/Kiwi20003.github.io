@@ -1,0 +1,21 @@
+<!-- Tarjeta de un post para el inicio y Artículos. Parámetros: post, lang -->
+{% assign post = include.post %}
+{% assign tipo = site.data.tipos[post.tipo] %}
+{% assign nivel = post.dificultad | slugify: 'latin' %}
+<article class="tarjeta" style="--tipo: {{ tipo.color }}" data-dificultad="{{ nivel }}" data-plataforma="{{ post.categories | last | slugify }}" data-tipo="{{ post.tipo }}">
+  <a href="{{ post.url | relative_url }}">
+    <span class="tarjeta-tipo"><svg viewBox="0 0 24 24" aria-hidden="true">{{ tipo.icono }}</svg>{{ tipo.nombre }}</span>
+    <h2>{{ post.title }}</h2>
+    <p>{{ post.description }}</p>
+    <ul class="tarjeta-cadena">
+      {% for paso in post.cadena %}<li>{{ paso }}</li>{% endfor %}
+    </ul>
+    <span class="tarjeta-datos">
+      <span>{{ post.categories | last }}</span>
+      {% if post.dificultad %}
+        <span class="nivel nivel-{{ nivel }}"><i></i><i></i><i></i> {{ post.dificultad }}</span>
+      {% endif %}
+      <span class="tarjeta-minutos">{% include read-time.html content=post.content lang=include.lang %}</span>
+    </span>
+  </a>
+</article>
