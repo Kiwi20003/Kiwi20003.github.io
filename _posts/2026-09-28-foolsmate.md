@@ -28,7 +28,7 @@ Al entrar veo que es una web de ajedrez en la que ya hay una partida empezada y 
 ## Explotación
 
 Al ver eso intento interceptar con burpsuite la petición que se mada al mover una pieza.
-```
+```http
 POST /api/move HTTP/1.1
 Host: vmip
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0
@@ -46,7 +46,7 @@ Priority: u=0
 ```
 
 Veo que hace una petición a la api para moverlo y abajo pone desde que posición se mueve y hasta cual. Al ver esto decido cambiarlo para ver si modificando la petición consigo hacerlo en vez de usar el método tradicional.
-```
+```http
 POST /api/move HTTP/1.1
 Host: vmip
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0
@@ -64,7 +64,7 @@ Priority: u=0
 ```
 
 Y al volver a mandar la petición veo que se ha completado:
-```
+```http
 HTTP/1.1 200 OK
 X-Powered-By: Express
 Set-Cookie: sid=<session_id>; Path=/; HttpOnly; SameSite=Lax

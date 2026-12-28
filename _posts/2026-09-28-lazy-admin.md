@@ -17,7 +17,7 @@ maquina: https://tryhackme.com/room/lazyadmin
 ## 1. Enumeración
 Usamos nmap para ver qué puertos tiene abiertos la víctima.
 `nmap -sV -sC 10.130.170.99`
-```
+```text
 Starting Nmap 7.99 ( https://nmap.org ) at 2026-06-11 07:33 -0400
 Nmap scan report for 10.130.170.99
 Host is up (0.027s latency).
@@ -43,7 +43,7 @@ Hago un curl a la página para ver qué nos responde.
 `curl 10.130.170.99`
 Nos devuelve la página default de apache ya que no podemos hacer nada útil solo con eso decido usar gobuster para escanear subdirectorios en la página.
 `gobuster dir -u http://10.130.170.99   -w /usr/share/wordlists/dirb/common.txt`
-```
+```text
 Gobuster v3.8.2
 by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
 ===============================================================
@@ -74,7 +74,7 @@ Vemos que hay un subdirectorio /content, entro a ver que hay.
 Vemos que no tiene nada interesante así que vuelvo a ejecutar gobuster pero ahora dentro de content.
 `gobuster dir -u http://10.130.170.99/content -w /usr/share/wordlists/dirb/common.txt`
 
-```
+```text
 Gobuster v3.8.2
 by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
 ===============================================================
@@ -139,7 +139,7 @@ Para encontrar la segunda flag nos tenemos que convertir en root así que empiez
 ![Captura de Lazy admin](/assets/img/writeups/lazy-admin/image-7.png)
 Vemos que hay un archivo sospechoso para que lo puede ejecutar www-data como root sin contraseña, y al entrar y ver qué tiene.
 `cat backup.pl`
-```
+```perl
 #!/usr/bin/perl
 system("sh", "/etc/copy.sh");
 ```

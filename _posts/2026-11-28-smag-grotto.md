@@ -32,7 +32,7 @@ Prosigo con nmap para escanear los puertos.
 
 `nmap -sVC -p- --min-rate 5000 <vmip> -oG nmap`
 
-```
+```text
 PORT   STATE SERVICE VERSION
 22/tcp open  ssh     OpenSSH 7.2p2 Ubuntu 4ubuntu2.8 (Ubuntu Linux; protocol 2.0)
 | ssh-hostkey: 
@@ -74,7 +74,7 @@ Por ahora no veo nada interesante, así que sigo enumerando subdirectorios con g
 
 `gobuster dir -u http://<vmip> -w /usr/share/seclists/Discovery/Web-Content/DirBuster-2007_directory-list-2.3-medium.txt`
 
-```
+```text
 ===============================================================
 Gobuster v3.8.2
 by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
@@ -146,7 +146,7 @@ export SHELL=bash
 
 Empiezo con `sudo -l`.
 
-```
+```bash
 sudo -l
 [sudo] password for www-data: 
 ```
@@ -155,7 +155,7 @@ A falta de contraseña sigo con los binarios SUID.
 
 `find / -perm -4000 2>/dev/null`
 
-```
+```text
 /bin/umount
 /bin/su
 /bin/mount
@@ -178,7 +178,7 @@ Tampoco hay nada interesante, así que sigo con crontab.
 
 `cat /etc/crontab`
 
-```
+```text
 # m h dom mon dow user  command
 17 *    * * *   root    cd / && run-parts --report /etc/cron.hourly
 25 6    * * *   root    test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.daily )
@@ -204,7 +204,7 @@ Espero un poco y accedo como `jake`.
 
 Ahora puedo leer `user.txt`.
 
-```
+```console
 jake@smag:~$ cat user.txt
 iusGorV7EbmxM5AuIe2w499ms****
 ```
@@ -213,7 +213,7 @@ iusGorV7EbmxM5AuIe2w499ms****
 
 Vuelvo a empezar con `sudo -l`.
 
-```
+```text
 User jake may run the following commands on smag:
     (ALL : ALL) NOPASSWD: /usr/bin/apt-get
 ```
@@ -230,7 +230,7 @@ Comando usado:
 
 Ahora, como root, puedo leer la flag que se encuentra en `/root`.
 
-```
+```console
 # cat root.txt
 uJr6zRgetaniyHVRqqL58uRasybBKz2T
 ```

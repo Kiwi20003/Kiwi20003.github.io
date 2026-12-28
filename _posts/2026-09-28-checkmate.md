@@ -21,7 +21,7 @@ Checkmate es un laboratorio de dificultad fácil en el que nos piden que hagamos
 
 Empiezo haciendo un ping primero para hacerme una idea de que sistema operativo usa dependiendo del TTL.
 `ping -c 1 vmip`
-```
+```text
 PING 10.130.151.132 (10.130.151.132) 56(84) bytes of data.
 64 bytes from 10.130.151.132: icmp_seq=1 ttl=62 time=27.2 ms
 
@@ -35,7 +35,7 @@ Con esto puedo saber que es una máquina linux.
 Sigo haciendo un nmap para descubrir qué puertos tiene abiertos, que alojan y sus respectivas versiones.
 
 `nmap -sVC vmip`
-```
+```text
 Nmap scan report for 10.130.151.132
 Host is up (0.026s latency).
 Not shown: 995 closed tcp ports (reset)
@@ -76,7 +76,7 @@ El primer nivel dice que Marco a levantado un firewall en el puerto 5001 pero qu
 
 Al entrar sale un panel de login básico en el que piden un usuario y una contraseña así que decido usar hydra para poder conseguir la contraseña.
 
-```
+```bash
  hydra -l admin -P /usr/share/wordlists/rockyou.txt -s 5001 10.128.142.64 http-post-form "/login:username=^USER^&password=^PASS^:F=Invalid credentials."  
 ```
 `[5001][http-post-form] host: 10.128.142.64   login: admin   password: 12345`
@@ -126,7 +126,7 @@ Como sé que no voy a conseguir nada aquí vuelvo al nivel anterior y uso los da
 
 Y relleno el nombre, apellido, alias y fecha de nacimiento.
 
-```
+```text
 [+] Now making a dictionary...
 [+] Sorting list and removing duplicates...
 [+] Saving dictionary to marco.txt, counting 2816 words.

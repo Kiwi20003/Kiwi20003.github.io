@@ -52,7 +52,7 @@ The overview covers:
 Upon starting the machine, we were directed to the following page hosting the different labs:
 
  
-```
+```text
 http://MACHINE_IP/
 ```
 ---
@@ -67,7 +67,7 @@ By inspecting the URL, i identified the `?file=` parameter as the injection
 point. Since no sanitization was in place, i was able to pass a direct
 absolute path as the value:
 
-```
+```text
 http://10.130.175.178/lab1.php?file=/etc/passwd
 ```
 
