@@ -351,24 +351,15 @@ article .content > h2 {
 }
 
 .presentacion {
-  h1 {
-    max-width: 20ch;
-    margin: 0;
-    color: var(--heading-color);
-    font-family: inherit;
-    font-size: clamp(1.75rem, 4vw, 2.5rem);
-    font-weight: 700;
-    line-height: 1.15;
-    text-wrap: balance;
-  }
-
   p {
-    max-width: 58ch;
-    margin: 0.75rem 0 0;
+    max-width: 52ch;
+    margin: 0;
+    font-size: 1.2rem;
     line-height: 1.6;
   }
 
   .presentacion-enlaces {
+    font-size: 1rem;
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
