@@ -26,7 +26,7 @@ Comienzo con un ping para confirmar que la máquina responde y, a partir del TTL
 ping -c 1 <vmip>
 ```
 
-```
+```text
 64 bytes from 10.128.187.187: icmp_seq=1 ttl=62 time=30.0 ms
 ```
 
@@ -38,7 +38,7 @@ Continúo con un escaneo completo de puertos con nmap:
 nmap -sVC -p- --min-rate 5000 <vmip> -oG nmap
 ```
 
-```
+```text
 22/tcp   open  ssh     OpenSSH 8.2p1 Ubuntu 4ubuntu0.13 (Ubuntu Linux; protocol 2.0)
 | ssh-hostkey:
 |   3072 bf:e7:c6:58:84:5d:23:68:ea:0a:6c:d0:26:ec:2b:18 (RSA)

@@ -27,7 +27,7 @@ Empiezo haciendo un ping a la máquina para saber, por el TTL, qué SO usa.
 Sigo con nmap enumerando los puertos.
 
 `nmap -sVC -p- --min-rate 5000  vmip   -oG nmap`
-```
+```text
 PORT   STATE SERVICE VERSION
 22/tcp open  ssh     OpenSSH 8.2p1 Ubuntu 4ubuntu0.13 (Ubuntu Linux; protocol 2.0)
 | ssh-hostkey: 
@@ -52,7 +52,7 @@ Empiezo con un curl a la página para verlo todo detalladamente.
 
 Entro a la página y no veo nada interesante ya que no hay nada para interactuar, así que sigo enumerando directorios con gobuster.
 
-```
+```text
 gobuster dir -u http://vmip     -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt
 ===============================================================
 Gobuster v3.8.2
@@ -86,7 +86,7 @@ Decido buscarlo en searchsploit.
 
 `searchsploit SPIP 4.2.0`
 
-```
+```text
 SPIP v4.2.0 - Remote Code Execution (Unauthenticated)                                                                                 | php/webapps/51536.py
 ```
 
@@ -110,7 +110,7 @@ Empiezo con `sudo -l`
 
 `sudo -l`
 
-```
+```bash
 sudo -l
 bash: sudo: command not found
 ```
@@ -120,7 +120,7 @@ Lo descarto.
 Sigo buscando binarios SUID.
 
 `find / -perm -4000 2>/dev/null`
-```
+```text
 /usr/bin/gpasswd
 /usr/bin/chfn
 /usr/bin/chsh
@@ -142,7 +142,7 @@ Encuentro su clave SSH en `.ssh`. La copio en mi máquina e inicio sesión como 
 Ahora, como el usuario think, empiezo con los binarios SUID, ya que `sudo -l` no me deja por falta de contraseña.
 
 `find / -perm -4000 2>/dev/null`
-```
+```text
 /usr/lib/policykit-1/polkit-agent-helper-1
 /usr/lib/openssh/ssh-keysign
 /usr/lib/eject/dmcrypt-get-device
@@ -191,7 +191,7 @@ Entro a este archivo ya que es lo que se aplica al usuario, y como el usuario us
 
 `echo $0`
 
-```
+```text
 /usr/sbin/ash flags=(complain) {
   #include <abstractions/base>
   #include <abstractions/bash>
@@ -237,7 +237,7 @@ Lo ejecuto.
 
 Compruebo.
 
-```
+```console
 # id                                         
 uid=1000(think) gid=1000(think) euid=0(root) egid=0(root) groups=0(root),1000(think)
 ```

@@ -33,7 +33,7 @@ Sigo con nmap para escanear los puertos abiertos.
 
 `nmap -sVC -p- --min-rate 5000 <vmip> -oG nmap`
 
-```
+```text
 PORT     STATE SERVICE VERSION
 22/tcp   open  ssh     OpenSSH 8.9p1 Ubuntu 3ubuntu0.10 (Ubuntu Linux; protocol 2.0)
 | ssh-hostkey: 

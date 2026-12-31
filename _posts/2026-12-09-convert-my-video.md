@@ -29,7 +29,7 @@ Empiezo con un ping a la máquina para saber qué SO usa.
 Sigo con nmap escaneando los puertos.
 
 `nmap -sVC -p- --min-rate 5000  <vmip>  -oG nmap`
-```
+```text
 PORT   STATE SERVICE VERSION
 22/tcp open  ssh     OpenSSH 7.6p1 Ubuntu 4ubuntu0.3 (Ubuntu Linux; protocol 2.0)
 | ssh-hostkey: 
@@ -56,7 +56,7 @@ Veo que es una web en la que podemos poner el ID de un vídeo para que nos lo pa
 
 `gobuster dir -u http://<vmip> -w /usr/share/seclists/Discovery/Web-Content/DirBuster-2007_directory-list-2.3-medium.txt`
 
-```
+```text
 ===============================================================
 Gobuster v3.8.2
 by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
@@ -144,14 +144,14 @@ Y visito `http://<vmip>/shell.php` para que se ejecute la webshell y me dé la c
 
 Con esto consigo acceso como `www-data`. Dentro encuentro la primera flag en `/var/www/html/admin/flag.txt`.
 
-```
+```bash
 cat flag.txt
 flag{0d8486a0c0c4250********}
 ```
 
 También hay un usuario en `.htpasswd`:
 
-```
+```bash
 cat .htpasswd
 itsmeadmin:$apr1$tbcm2uwv$UP1ylvgp4.zLKxWj8mc6y/
 ```
@@ -162,7 +162,7 @@ Como ya tengo acceso no lo necesito aunque hubiera sido otra forma de acceder in
 
 Empiezo estabilizando la shell.
 
-```
+```bash
 script /dev/null -c bash
 # Ctrl+Z
 stty raw -echo; fg
@@ -174,7 +174,7 @@ Después de buscar un rato, encuentro un script con permisos de escritura en `/v
 
 Veo qué hace:
 
-```
+```bash
 cat clean.sh
 rm -rf downloads
 ```
@@ -197,7 +197,7 @@ Al cabo de un tiempo me conecto como `root`.
 
 Encuentro la flag en `/root`:
 
-```
+```bash
 cat root.txt 
 flag{d9b368018e912b541a*********}
 ```
